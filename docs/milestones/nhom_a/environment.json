@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-12-16 05:01:04",
+  "milestone": "v0.1.0-group-a",
+  "git_branch": "feat/edge-ai-behavior-nhom-a",
+  "git_head": "a959ecf2a42a2dbfc4caf29bad817b55d03f5ea0",
+  "git_main_base_head": "9d4faf2060ca789b205c538f4c6271af3f0cd415",
+  "os": "Windows 11 (10.0.26300)",
+  "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "python": "3.13.5",
+  "pytorch": "2.11.0+cu128",
+  "cuda_available": true,
+  "cuda_version": "12.8",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "ultralytics": "8.4.231",
+  "opencv": "5.1.0",
+  "numpy": "2.5.4",
+  "locked_artifact_sha256": {
+    "posture_mlp.pt": "51a4eeecbb198ac3241842474396f8c0bbd0056d3e07b534d942f4ee3c4188f5",
+    "posture_scaler.npz": "8a2d12571b11cd95906d08689254d652d79107a4cba3768eb5ffba5f59f0d7b2",
+    "feature_schema.json": "535e9ed07a1e736b787768af9afc7c56a19f442ff6e885767a90d64577ebb9ff",
+    "yolov8n-pose.pt": "c6fa93dd1ee4a2c18c900a45c1d864a1c6f7aba75d84f91648a30b7fb641d212",
+    "yolov8n.pt": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "polar_cropped.zip": "e234f867d6ea6c709effcb31896dcd5a98442f728a3647c3456b254eb73fce83",
+    "polar_manifest.csv": "3fb8ec42e29c9d5bd6e010c84c34f90c44b3d0f624fbacfc138c52bf1dbf61da",
+    "polar_poses_v2.npz": "450d0031754e95ea57ea887a92b51ffa66c70d2c689b95771cc98be38a2b756b"
+  }
+}

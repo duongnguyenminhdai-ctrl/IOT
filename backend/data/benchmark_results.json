@@ -1,0 +1,80 @@
+{
+  "system_info": {
+    "timestamp": "2026-12-10 16:54:08",
+    "os": "Windows 11 (10.0.26300)",
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "python": "3.13.5",
+    "pytorch": "2.11.0+cu128",
+    "cuda_available": true,
+    "cuda_version": "12.8",
+    "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "opencv": "5.1.0",
+    "ultralytics": "8.4.231"
+  },
+  "vision_benchmarks": [
+    {
+      "device": "cpu",
+      "resolution": "1280x720",
+      "iterations": 35,
+      "avg_persons_tracked": 4,
+      "yolo_bytetrack_ms": 20.19,
+      "roi_and_hud_ms": 2.15,
+      "total_frame_ms": 22.34,
+      "std_ms": 1.16,
+      "p95_ms": 23.8,
+      "avg_fps": 44.77
+    },
+    {
+      "device": "cpu",
+      "resolution": "1920x1080",
+      "iterations": 25,
+      "avg_persons_tracked": 4,
+      "yolo_bytetrack_ms": 20.58,
+      "roi_and_hud_ms": 3.71,
+      "total_frame_ms": 24.29,
+      "std_ms": 0.91,
+      "p95_ms": 24.79,
+      "avg_fps": 41.18
+    },
+    {
+      "device": "cuda:0",
+      "resolution": "1280x720",
+      "iterations": 60,
+      "avg_persons_tracked": 4,
+      "yolo_bytetrack_ms": 11.14,
+      "roi_and_hud_ms": 2.03,
+      "total_frame_ms": 13.17,
+      "std_ms": 3.85,
+      "p95_ms": 19.26,
+      "avg_fps": 75.95
+    },
+    {
+      "device": "cuda:0",
+      "resolution": "1920x1080",
+      "iterations": 60,
+      "avg_persons_tracked": 4,
+      "yolo_bytetrack_ms": 11.42,
+      "roi_and_hud_ms": 3.64,
+      "total_frame_ms": 15.06,
+      "std_ms": 3.78,
+      "p95_ms": 20.73,
+      "avg_fps": 66.38
+    }
+  ],
+  "storage_benchmarks": {
+    "snapshot_write_mean_ms": 2.97,
+    "snapshot_write_p95_ms": 3.17,
+    "sqlite_insert_mean_ms": 7.39,
+    "sqlite_insert_p95_ms": 8.08
+  },
+  "mqtt_benchmark": {
+    "mode": "Local MQTT v3.1.1 QoS 1 Loopback (127.0.0.1)",
+    "mean_ms": 0.21,
+    "p95_ms": 0.36
+  },
+  "telegram_benchmark": {
+    "mode": "Đo HTTPS RTT thực tế tới api.telegram.org (chưa điền BOT_TOKEN)",
+    "https_api_rtt_ms": 2527.3,
+    "estimated_sendphoto_ms": 6065.4
+  }
+}

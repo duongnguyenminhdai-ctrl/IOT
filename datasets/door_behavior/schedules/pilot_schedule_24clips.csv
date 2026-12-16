@@ -1,0 +1,25 @@
+clip_order,video_id,source_video_id,planned_partition,subject_id,session_id,scene_id,camera_config_id,label,clip_duration_sec,actor_entry_delay_hint_sec,lighting,is_hard_negative,scenario_prompt_vi
+1,PILOT_001,RAW_PILOT_001,pilot_dev_only,P01,SP01_DEV_C1,DOOR_PILOT,C1_160cm_10deg,NORMAL_PASSING,35,3,DAY,false,"Đi bộ bình thường ngang qua hành lang trước cửa, không dừng lại."
+2,PILOT_002,RAW_PILOT_002,pilot_dev_only,P02,SP02_DEV_C1,DOOR_PILOT,C1_160cm_10deg,BRIEF_VISIT,45,3,NIGHT,false,Ghé bấm chuông/gõ cửa đứng thẳng chờ 6-8 giây không có ai mở rồi rời đi.
+3,PILOT_003,RAW_PILOT_003,pilot_dev_only,P03,SP03_DEV_C1,DOOR_PILOT,C1_160cm_10deg,LOITERING,60,7,DAY,false,Đứng tựa gần cửa / bước chậm loanh quanh không rời khỏi vùng ROI suốt >= 25 giây.
+4,PILOT_004,RAW_PILOT_004,pilot_dev_only,P04,SP04_DEV_C1,DOOR_PILOT,C1_160cm_10deg,PACING,35,5,NIGHT,false,"Bước vào vùng cửa 4 giây, đi ra ngoài khuất tầm, quay lại lần 2 và lần 3 dò xét."
+5,PILOT_005,RAW_PILOT_005,pilot_dev_only,P01,SP01_DEV_C1,DOOR_PILOT,C1_160cm_10deg,PROLONGED_DOOR_INTERACTION,45,5,DAY,false,Đứng cúi sát khe cửa / tay nắm cửa vặn thử và sờ ổ khóa kéo dài >= 7 giây.
+6,PILOT_006,RAW_PILOT_006,pilot_dev_only,P02,SP02_DEV_C1,DOOR_PILOT,C1_160cm_10deg,NORMAL_PASSING,60,5,NIGHT,false,Đi ngang qua từ trái sang phải rồi ra khỏi khung hình tự nhiên.
+7,PILOT_007,RAW_PILOT_007,pilot_dev_only,P03,SP03_DEV_C1,DOOR_PILOT,C1_160cm_10deg,BRIEF_VISIT,35,3,DAY,true,Shipper mang hộp hàng đặt trước thềm cửa (cúi <= 2.0s) rồi rời đi ngay (Hard Negative).
+8,PILOT_008,RAW_PILOT_008,pilot_dev_only,P04,SP04_DEV_C1,DOOR_PILOT,C1_160cm_10deg,LOITERING,45,3,NIGHT,true,Người quen đứng bấm điện thoại chờ mở cửa >= 24 giây (Hard Negative: expected_alert=WARNING).
+9,PILOT_009,RAW_PILOT_009,pilot_dev_only,P02,SP02_DEV_C2,DOOR_PILOT,C2_180cm_20deg,PACING,45,9,DAY,false,"Bước vào vùng cửa 4 giây, đi ra ngoài khuất tầm, quay lại lần 2 và lần 3 dò xét."
+10,PILOT_010,RAW_PILOT_010,pilot_dev_only,P03,SP03_DEV_C2,DOOR_PILOT,C2_180cm_20deg,PROLONGED_DOOR_INTERACTION,60,3,NIGHT,false,Đứng cúi sát khe cửa / tay nắm cửa vặn thử và sờ ổ khóa kéo dài >= 7 giây.
+11,PILOT_011,RAW_PILOT_011,pilot_dev_only,P04,SP04_DEV_C2,DOOR_PILOT,C2_180cm_20deg,NORMAL_PASSING,35,3,DAY,false,Đi ngang qua từ trái sang phải rồi ra khỏi khung hình tự nhiên.
+12,PILOT_012,RAW_PILOT_012,pilot_dev_only,P01,SP01_DEV_C2,DOOR_PILOT,C2_180cm_20deg,BRIEF_VISIT,45,3,NIGHT,true,Shipper mang hộp hàng đặt trước thềm cửa (cúi <= 2.0s) rồi rời đi ngay (Hard Negative).
+13,PILOT_013,RAW_PILOT_013,pilot_dev_only,P02,SP02_DEV_C2,DOOR_PILOT,C2_180cm_20deg,LOITERING,60,5,DAY,true,Người quen đứng bấm điện thoại chờ mở cửa >= 24 giây (Hard Negative: expected_alert=WARNING).
+14,PILOT_014,RAW_PILOT_014,pilot_dev_only,P03,SP03_DEV_C2,DOOR_PILOT,C2_180cm_20deg,PACING,35,5,NIGHT,false,"Ghé nhìn ổ khóa, bỏ đi 5 giây rồi quay lại kiểm tra vùng cửa thêm 2 lượt."
+15,PILOT_015,RAW_PILOT_015,pilot_dev_only,P04,SP04_DEV_C2,DOOR_PILOT,C2_180cm_20deg,PROLONGED_DOOR_INTERACTION,45,3,DAY,false,Ngồi xổm hoặc cúi gập sát vùng ổ khóa thao tác tay liên tục >= 6-10 giây.
+16,PILOT_016,RAW_PILOT_016,pilot_dev_only,P01,SP01_DEV_C2,DOOR_PILOT,C2_180cm_20deg,NORMAL_PASSING,60,5,NIGHT,false,"Vừa đi ngang qua vừa cầm điện thoại/balo, bước đều không ngoái vào ổ khóa."
+17,PILOT_017,RAW_PILOT_017,pilot_dev_only,P03,SP03_DEV_C3,DOOR_PILOT,C3_200cm_30deg,BRIEF_VISIT,60,9,DAY,true,Shipper mang hộp hàng đặt trước thềm cửa (cúi <= 2.0s) rồi rời đi ngay (Hard Negative).
+18,PILOT_018,RAW_PILOT_018,pilot_dev_only,P04,SP04_DEV_C3,DOOR_PILOT,C3_200cm_30deg,LOITERING,35,5,NIGHT,true,Người quen đứng bấm điện thoại chờ mở cửa >= 24 giây (Hard Negative: expected_alert=WARNING).
+19,PILOT_019,RAW_PILOT_019,pilot_dev_only,P01,SP01_DEV_C3,DOOR_PILOT,C3_200cm_30deg,PACING,45,9,DAY,false,"Ghé nhìn ổ khóa, bỏ đi 5 giây rồi quay lại kiểm tra vùng cửa thêm 2 lượt."
+20,PILOT_020,RAW_PILOT_020,pilot_dev_only,P02,SP02_DEV_C3,DOOR_PILOT,C3_200cm_30deg,PROLONGED_DOOR_INTERACTION,60,7,NIGHT,false,Ngồi xổm hoặc cúi gập sát vùng ổ khóa thao tác tay liên tục >= 6-10 giây.
+21,PILOT_021,RAW_PILOT_021,pilot_dev_only,P03,SP03_DEV_C3,DOOR_PILOT,C3_200cm_30deg,NORMAL_PASSING,35,3,DAY,false,"Vừa đi ngang qua vừa cầm điện thoại/balo, bước đều không ngoái vào ổ khóa."
+22,PILOT_022,RAW_PILOT_022,pilot_dev_only,P04,SP04_DEV_C3,DOOR_PILOT,C3_200cm_30deg,BRIEF_VISIT,45,5,NIGHT,true,Cúi buộc dây giày nhanh (~2 giây) ở mép thềm rồi đứng dậy đi tiếp (Hard Negative).
+23,PILOT_023,RAW_PILOT_023,pilot_dev_only,P01,SP01_DEV_C3,DOOR_PILOT,C3_200cm_30deg,LOITERING,60,9,DAY,false,Đứng nán lại trong vùng trước cửa liên tục >= 22-30 giây nhìn quanh chờ đợi.
+24,PILOT_024,RAW_PILOT_024,pilot_dev_only,P02,SP02_DEV_C3,DOOR_PILOT,C3_200cm_30deg,PACING,35,7,NIGHT,false,Đi qua đi lại đổi hướng >= 3 lần liên tiếp ngay sát trước cửa nhà.
