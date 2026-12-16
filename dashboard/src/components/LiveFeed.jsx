@@ -1,16 +1,36 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Camera, RefreshCw, Crosshair, Check, Undo2, AlertCircle } from 'lucide-react';
+import { computeContainedImageRect, mapClickToNormalizedROI } from '../utils/roiGeometry';
 
 export default function LiveFeed() {
   const [streamKey, setStreamKey] = useState(Date.now());
   const [hasError, setHasError] = useState(false);
-  
+
   // Interactive ROI Calibration states
   const [isCalibratingROI, setIsCalibratingROI] = useState(false);
-  const [roiPoints, setRoiPoints] = useState([]); // List of [xPct, yPct]
+  const [roiPoints, setRoiPoints] = useState([]);
   const [savingROI, setSavingROI] = useState(false);
   const [roiMessage, setRoiMessage] = useState(null);
+  const [renderedBox, setRenderedBox] = useState(null);
+
   const videoContainerRef = useRef(null);
+  const imgRef = useRef(null);
+
+  const syncRenderedBox = () => {
+    const img = imgRef.current;
+    if (!img || !img.naturalWidth || !img.naturalHeight) {
+      setRenderedBox(null);
+      return;
+    }
+    const rect = img.getBoundingClientRect();
+    const box = computeContainedImageRect(img.naturalWidth, img.naturalHeight, rect.width, rect.height);
+    setRenderedBox(box);
+  };
+
+  useEffect(() => {
+    window.addEventListener('resize', syncRenderedBox);
+    return () => window.removeEventListener('resize', syncRenderedBox);
+  }, []);
 
   const handleRefresh = () => {
     setHasError(false);
@@ -18,19 +38,39 @@ export default function LiveFeed() {
   };
 
   const handleContainerClick = (e) => {
-    if (!isCalibratingROI) return;
-    if (roiPoints.length >= 8) return; // Max 8 points for polygon
+    if (!isCalibratingROI || roiPoints.length >= 8) return;
+    const img = imgRef.current;
+    if (!img || !img.naturalWidth || !img.naturalHeight) {
+      setRoiMessage('Đang tải khung hình camera, vui lòng chờ ảnh hiển thị rồi chọn điểm.');
+      return;
+    }
 
-    const rect = videoContainerRef.current.getBoundingClientRect();
-    const xPct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    const yPct = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+    const imgRect = img.getBoundingClientRect();
+    const clickX = e.clientX - imgRect.left;
+    const clickY = e.clientY - imgRect.top;
 
-    setRoiPoints([...roiPoints, [parseFloat(xPct.toFixed(3)), parseFloat(yPct.toFixed(3))]]);
+    const pt = mapClickToNormalizedROI(
+      clickX,
+      clickY,
+      img.naturalWidth,
+      img.naturalHeight,
+      imgRect.width,
+      imgRect.height
+    );
+
+    if (!pt) {
+      setRoiMessage('Vui lòng click bên trong vùng hình ảnh video (không click vào viền đen).');
+      return;
+    }
+
+    setRoiMessage(null);
+    syncRenderedBox();
+    setRoiPoints([...roiPoints, pt]);
   };
 
   const handleSaveROI = async () => {
     if (roiPoints.length < 3) {
-      setRoiMessage("Cần chọn ít nhất 3 điểm để tạo thành đa giác ROI.");
+      setRoiMessage('Cần chọn ít nhất 3 điểm để tạo thành đa giác ROI.');
       return;
     }
 
@@ -39,10 +79,10 @@ export default function LiveFeed() {
       const res = await fetch('/api/stream/roi', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ points: roiPoints })
+        body: JSON.stringify({ points: roiPoints }),
       });
       if (res.ok) {
-        setRoiMessage("Cập nhật vùng ROI thành công!");
+        setRoiMessage('Cập nhật vùng ROI thành công!');
         setTimeout(() => {
           setIsCalibratingROI(false);
           setRoiPoints([]);
@@ -50,11 +90,11 @@ export default function LiveFeed() {
           handleRefresh();
         }, 1200);
       } else {
-        setRoiMessage("Lỗi máy chủ khi cập nhật ROI.");
+        setRoiMessage('Lỗi máy chủ khi cập nhật ROI.');
       }
     } catch (err) {
       console.error(err);
-      setRoiMessage("Lỗi kết nối tới Backend.");
+      setRoiMessage('Lỗi kết nối tới Backend.');
     } finally {
       setSavingROI(false);
     }
@@ -79,11 +119,15 @@ export default function LiveFeed() {
           </span>
           <span className="text-xs text-emerald-400 uppercase font-mono tracking-wider ml-1">LIVE</span>
         </div>
-        
+
         <div className="flex items-center gap-2">
           {!isCalibratingROI ? (
             <button
-              onClick={() => { setIsCalibratingROI(true); setRoiPoints([]); }}
+              onClick={() => {
+                syncRenderedBox();
+                setIsCalibratingROI(true);
+                setRoiPoints([]);
+              }}
               className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-lg transition"
               title="Vẽ lại vùng ranh giới ROI cửa"
             >
@@ -120,8 +164,8 @@ export default function LiveFeed() {
         </div>
       </div>
 
-      {/* Video Stream + Interactive Calibration Overlay */}
-      <div 
+      {/* Video Stream + Letterbox-Exact Calibration Overlay */}
+      <div
         ref={videoContainerRef}
         onClick={handleContainerClick}
         className={`relative bg-black flex-1 min-h-[420px] flex items-center justify-center select-none overflow-hidden ${
@@ -142,21 +186,31 @@ export default function LiveFeed() {
         ) : (
           <>
             <img
+              ref={imgRef}
               key={streamKey}
               src={`/api/stream/video_feed?t=${streamKey}`}
               alt="AI Security Stream"
+              onLoad={syncRenderedBox}
               className="w-full h-full object-contain max-h-[600px] pointer-events-none"
               onError={() => setHasError(true)}
             />
 
-            {/* Visual preview points when user clicks to calibrate ROI */}
-            {isCalibratingROI && (
-              <div className="absolute inset-0 pointer-events-none">
-                {/* SVG Polygon Preview */}
+            {isCalibratingROI && renderedBox && (
+              <div
+                className="absolute pointer-events-none"
+                style={{
+                  left: `${renderedBox.offsetX}px`,
+                  top: `${renderedBox.offsetY}px`,
+                  width: `${renderedBox.renderedWidth}px`,
+                  height: `${renderedBox.renderedHeight}px`,
+                }}
+              >
                 {roiPoints.length >= 2 && (
                   <svg className="w-full h-full absolute inset-0">
                     <polygon
-                      points={roiPoints.map(p => `${p[0] * 100}%,${p[1] * 100}%`).join(' ')}
+                      points={roiPoints
+                        .map((p) => `${p[0] * renderedBox.renderedWidth},${p[1] * renderedBox.renderedHeight}`)
+                        .join(' ')}
                       fill="rgba(99, 102, 241, 0.25)"
                       stroke="#818cf8"
                       strokeWidth="2"
@@ -164,7 +218,6 @@ export default function LiveFeed() {
                     />
                   </svg>
                 )}
-                {/* Markers */}
                 {roiPoints.map((pt, idx) => (
                   <div
                     key={idx}
@@ -179,14 +232,12 @@ export default function LiveFeed() {
           </>
         )}
 
-        {/* Guidance Overlay during Calibration */}
         {isCalibratingROI && (
           <div className="absolute top-3 left-3 bg-indigo-950/90 border border-indigo-700/80 px-3 py-1.5 rounded-lg text-xs text-indigo-200 backdrop-blur-sm pointer-events-none shadow-lg">
-            Nhấp chuột các góc trên màn hình để đặt vùng ranh giới trước cửa ({roiPoints.length} điểm đã chọn)
+            Nhấp chuột các góc bên trong khung hình video để đặt vùng ROI ({roiPoints.length} điểm đã chọn)
           </div>
         )}
 
-        {/* Notification Toast */}
         {roiMessage && (
           <div className="absolute bottom-4 bg-slate-900 border border-slate-700 text-white text-xs px-4 py-2 rounded-lg shadow-xl flex items-center gap-2">
             <AlertCircle className="w-4 h-4 text-amber-400" />
@@ -197,7 +248,7 @@ export default function LiveFeed() {
 
       {/* Footer Info */}
       <div className="px-4 py-2 bg-slate-950 text-xs text-slate-400 border-t border-slate-800/80 flex justify-between items-center">
-        <span>Vùng giám sát ROI: <b>Đa giác bảo vệ cửa</b> | Mô hình: <b>YOLOv8n + ByteTrack</b></span>
+        <span>Vùng giám sát ROI: <b>Đa giác bảo vệ cửa</b> | Mô hình: <b>YOLOv8 + ByteTrack</b></span>
         <span>Ngưỡng lảng vảng: <b>20s</b></span>
       </div>
     </div>

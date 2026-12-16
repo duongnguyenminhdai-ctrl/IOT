@@ -1,0 +1,75 @@
+{
+  "benchmark_timestamp": "2026-12-16 05:00:23",
+  "benchmark_scope": "Controlled offline single-process micro-benchmark (NOT 1000-frame multi-run official benchmark or live webcam endurance)",
+  "parameters": {
+    "scene_source": "ultralytics/assets/bus.jpg resized 1280x720 with deterministic +-2px horizontal shifts",
+    "frame_resolution": "1280x720",
+    "yolo_imgsz_default": 640,
+    "precision": "fp32",
+    "batch_size": 1,
+    "cuda_synchronize_per_frame": true,
+    "warmup_frames": 15,
+    "measured_frames": 100,
+    "device": "cuda:0",
+    "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "pytorch_version": "2.11.0+cu128",
+    "ultralytics_version": "8.4.231",
+    "os": "Windows 11 (10.0.26300)"
+  },
+  "ablation_fairness_note": "Both M1a and M1b execute identical YOLOv8n-Pose, ByteTrack, CameraHealthMonitor, PoseGeometryExtractor, 4Hz TemporalMemoryManager, compute_m1_heuristic_risk, EventStateMachine, and HUD rendering; the ONLY difference between M1a and M1b is PostureMLP inference per tracked person.",
+  "modes": {
+    "M0": {
+      "samples": 100,
+      "avg_active_tracks": 4.0,
+      "mean_ms": 11.65,
+      "std_ms": 2.19,
+      "p50_ms": 11.2,
+      "p95_ms": 15.94,
+      "p99_ms": 19.02,
+      "offline_throughput_fps": 85.8,
+      "live_webcam_fps": null,
+      "pytorch_peak_allocated_vram_mb": 35.46,
+      "pytorch_peak_reserved_vram_mb": 54.0,
+      "nvidia_smi_total_gpu_used_vram_mb": 174.0
+    },
+    "M1a": {
+      "samples": 100,
+      "avg_active_tracks": 3.0,
+      "mean_ms": 15.24,
+      "std_ms": 1.91,
+      "p50_ms": 14.82,
+      "p95_ms": 17.82,
+      "p99_ms": 21.12,
+      "offline_throughput_fps": 65.61,
+      "live_webcam_fps": null,
+      "pytorch_peak_allocated_vram_mb": 79.33,
+      "pytorch_peak_reserved_vram_mb": 84.0,
+      "nvidia_smi_total_gpu_used_vram_mb": 212.0
+    },
+    "M1b": {
+      "samples": 100,
+      "avg_active_tracks": 3.0,
+      "mean_ms": 17.4,
+      "std_ms": 4.02,
+      "p50_ms": 17.36,
+      "p95_ms": 24.89,
+      "p99_ms": 29.32,
+      "offline_throughput_fps": 57.47,
+      "live_webcam_fps": null,
+      "pytorch_peak_allocated_vram_mb": 91.78,
+      "pytorch_peak_reserved_vram_mb": 110.0,
+      "nvidia_smi_total_gpu_used_vram_mb": 238.0
+    }
+  },
+  "external_io_status": {
+    "local_tcp_socket_mini_loopback_ms": {
+      "mean_ms": 0.21,
+      "p95_ms": 0.36,
+      "note": "In-process Python TCP loopback socket only; NOT a real MQTT broker"
+    },
+    "real_mqtt_broker_mosquitto_ms": null,
+    "esp32_wifi_actuation_e2e_ms": null,
+    "telegram_https_rtt_only_ms": 2527.3,
+    "telegram_real_bot_sendphoto_e2e_ms": null
+  }
+}

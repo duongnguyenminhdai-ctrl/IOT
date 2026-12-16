@@ -1,0 +1,121 @@
+clip_order,video_id,source_video_id,planned_partition,subject_id,session_id,scene_id,camera_config_id,label,clip_duration_sec,actor_entry_delay_hint_sec,lighting,is_hard_negative,scenario_prompt_vi
+1,V001,RAW_V001,development,P01,S_DEV_P01_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,BRIEF_VISIT,35,11,DAY,true,Cúi buộc dây giày nhanh (~2 giây) ở mép thềm rồi đứng dậy đi tiếp (Hard Negative).
+2,V002,RAW_V002,development,P01,S_DEV_P01_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,45,10,DAY,false,Ngồi xổm hoặc cúi gập sát vùng ổ khóa thao tác tay liên tục >= 6-10 giây.
+3,V003,RAW_V003,development,P01,S_DEV_P01_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,PACING,60,4,DAY,false,Đi qua đi lại đổi hướng >= 3 lần liên tiếp ngay sát trước cửa nhà.
+4,V004,RAW_V004,development,P01,S_DEV_P01_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,PACING,60,9,DAY,false,"Ghé nhìn ổ khóa, bỏ đi 5 giây rồi quay lại kiểm tra vùng cửa thêm 2 lượt."
+5,V005,RAW_V005,development,P01,S_DEV_P01_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,BRIEF_VISIT,35,3,DAY,false,Ghé bấm chuông/gõ cửa đứng thẳng chờ 6-8 giây không có ai mở rồi rời đi.
+6,V006,RAW_V006,development,P01,S_DEV_P01_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,PACING,45,3,DAY,false,"Bước vào vùng cửa 4 giây, đi ra ngoài khuất tầm, quay lại lần 2 và lần 3 dò xét."
+7,V007,RAW_V007,development,P01,S_DEV_P01_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,BRIEF_VISIT,45,4,DAY,true,Shipper mang hộp hàng đặt trước thềm cửa (cúi <= 2.0s) rồi rời đi ngay (Hard Negative).
+8,V008,RAW_V008,development,P01,S_DEV_P01_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,LOITERING,35,7,DAY,false,Đứng tựa gần cửa / bước chậm loanh quanh không rời khỏi vùng ROI suốt >= 25 giây.
+9,V009,RAW_V009,development,P01,S_DEV_P01_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,LOITERING,60,3,DAY,false,Đứng nán lại trong vùng trước cửa liên tục >= 22-30 giây nhìn quanh chờ đợi.
+10,V010,RAW_V010,development,P01,S_DEV_P01_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,NORMAL_PASSING,35,5,DAY,false,"Vừa đi ngang qua vừa cầm điện thoại/balo, bước đều không ngoái vào ổ khóa."
+11,V011,RAW_V011,development,P01,S_DEV_P01_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,NORMAL_PASSING,60,7,DAY,false,"Đi bộ bình thường ngang qua hành lang trước cửa, không dừng lại."
+12,V012,RAW_V012,development,P01,S_DEV_P01_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,LOITERING,45,3,DAY,true,Người quen đứng bấm điện thoại chờ mở cửa >= 24 giây (Hard Negative: expected_alert=WARNING).
+13,V013,RAW_V013,development,P01,S_DEV_P01_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,45,5,DAY,false,Đứng cúi sát khe cửa / tay nắm cửa vặn thử và sờ ổ khóa kéo dài >= 7 giây.
+14,V014,RAW_V014,development,P01,S_DEV_P01_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,NORMAL_PASSING,35,9,DAY,false,Đi ngang qua từ trái sang phải rồi ra khỏi khung hình tự nhiên.
+15,V015,RAW_V015,development,P01,S_DEV_P01_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,60,6,DAY,true,Lục tìm chùm chìa khóa & loay hoay tra ổ khóa sát cửa >= 6 giây khi cửa đang khóa (Hard Negative).
+16,V016,RAW_V016,development,P01,S_DEV_P01_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,NORMAL_PASSING,60,9,NIGHT,false,Đi ngang qua từ trái sang phải rồi ra khỏi khung hình tự nhiên.
+17,V017,RAW_V017,development,P01,S_DEV_P01_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,LOITERING,35,7,NIGHT,false,Đứng nán lại trong vùng trước cửa liên tục >= 22-30 giây nhìn quanh chờ đợi.
+18,V018,RAW_V018,development,P01,S_DEV_P01_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,35,11,NIGHT,false,Ngồi xổm hoặc cúi gập sát vùng ổ khóa thao tác tay liên tục >= 6-10 giây.
+19,V019,RAW_V019,development,P01,S_DEV_P01_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,60,3,NIGHT,true,Lục tìm chùm chìa khóa & loay hoay tra ổ khóa sát cửa >= 6 giây khi cửa đang khóa (Hard Negative).
+20,V020,RAW_V020,development,P01,S_DEV_P01_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,PACING,45,4,NIGHT,false,"Ghé nhìn ổ khóa, bỏ đi 5 giây rồi quay lại kiểm tra vùng cửa thêm 2 lượt."
+21,V021,RAW_V021,development,P01,S_DEV_P01_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,NORMAL_PASSING,60,5,NIGHT,false,"Đi bộ bình thường ngang qua hành lang trước cửa, không dừng lại."
+22,V022,RAW_V022,development,P01,S_DEV_P01_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,BRIEF_VISIT,45,12,NIGHT,true,Shipper mang hộp hàng đặt trước thềm cửa (cúi <= 2.0s) rồi rời đi ngay (Hard Negative).
+23,V023,RAW_V023,development,P01,S_DEV_P01_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,BRIEF_VISIT,35,4,NIGHT,true,Cúi buộc dây giày nhanh (~2 giây) ở mép thềm rồi đứng dậy đi tiếp (Hard Negative).
+24,V024,RAW_V024,development,P01,S_DEV_P01_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,PACING,60,7,NIGHT,false,"Bước vào vùng cửa 4 giây, đi ra ngoài khuất tầm, quay lại lần 2 và lần 3 dò xét."
+25,V025,RAW_V025,development,P01,S_DEV_P01_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,LOITERING,45,11,NIGHT,false,Đứng tựa gần cửa / bước chậm loanh quanh không rời khỏi vùng ROI suốt >= 25 giây.
+26,V026,RAW_V026,development,P02,S_DEV_P02_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,BRIEF_VISIT,35,9,DAY,false,Ghé bấm chuông/gõ cửa đứng thẳng chờ 6-8 giây không có ai mở rồi rời đi.
+27,V027,RAW_V027,development,P02,S_DEV_P02_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,BRIEF_VISIT,60,4,DAY,true,Shipper mang hộp hàng đặt trước thềm cửa (cúi <= 2.0s) rồi rời đi ngay (Hard Negative).
+28,V028,RAW_V028,development,P02,S_DEV_P02_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,LOITERING,35,8,DAY,false,Đứng nán lại trong vùng trước cửa liên tục >= 22-30 giây nhìn quanh chờ đợi.
+29,V029,RAW_V029,development,P02,S_DEV_P02_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,PACING,35,9,DAY,false,"Bước vào vùng cửa 4 giây, đi ra ngoài khuất tầm, quay lại lần 2 và lần 3 dò xét."
+30,V030,RAW_V030,development,P02,S_DEV_P02_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,60,5,DAY,false,Đứng cúi sát khe cửa / tay nắm cửa vặn thử và sờ ổ khóa kéo dài >= 7 giây.
+31,V031,RAW_V031,development,P02,S_DEV_P02_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,PACING,45,3,DAY,false,Đi qua đi lại đổi hướng >= 3 lần liên tiếp ngay sát trước cửa nhà.
+32,V032,RAW_V032,development,P02,S_DEV_P02_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,NORMAL_PASSING,45,6,DAY,false,"Đi bộ bình thường ngang qua hành lang trước cửa, không dừng lại."
+33,V033,RAW_V033,development,P02,S_DEV_P02_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,NORMAL_PASSING,45,10,DAY,false,"Vừa đi ngang qua vừa cầm điện thoại/balo, bước đều không ngoái vào ổ khóa."
+34,V034,RAW_V034,development,P02,S_DEV_P02_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,LOITERING,35,4,DAY,true,Người quen đứng bấm điện thoại chờ mở cửa >= 24 giây (Hard Negative: expected_alert=WARNING).
+35,V035,RAW_V035,development,P02,S_DEV_P02_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,45,11,DAY,false,Ngồi xổm hoặc cúi gập sát vùng ổ khóa thao tác tay liên tục >= 6-10 giây.
+36,V036,RAW_V036,development,P02,S_DEV_P02_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,BRIEF_VISIT,35,12,NIGHT,true,Cúi buộc dây giày nhanh (~2 giây) ở mép thềm rồi đứng dậy đi tiếp (Hard Negative).
+37,V037,RAW_V037,development,P02,S_DEV_P02_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,60,6,NIGHT,false,Đứng cúi sát khe cửa / tay nắm cửa vặn thử và sờ ổ khóa kéo dài >= 7 giây.
+38,V038,RAW_V038,development,P02,S_DEV_P02_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,BRIEF_VISIT,35,10,NIGHT,false,Ghé bấm chuông/gõ cửa đứng thẳng chờ 6-8 giây không có ai mở rồi rời đi.
+39,V039,RAW_V039,development,P02,S_DEV_P02_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,PACING,35,5,NIGHT,false,"Ghé nhìn ổ khóa, bỏ đi 5 giây rồi quay lại kiểm tra vùng cửa thêm 2 lượt."
+40,V040,RAW_V040,development,P02,S_DEV_P02_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,NORMAL_PASSING,45,8,NIGHT,false,Đi ngang qua từ trái sang phải rồi ra khỏi khung hình tự nhiên.
+41,V041,RAW_V041,development,P02,S_DEV_P02_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,LOITERING,35,3,NIGHT,true,Người quen đứng bấm điện thoại chờ mở cửa >= 24 giây (Hard Negative: expected_alert=WARNING).
+42,V042,RAW_V042,development,P02,S_DEV_P02_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,PACING,35,11,NIGHT,false,Đi qua đi lại đổi hướng >= 3 lần liên tiếp ngay sát trước cửa nhà.
+43,V043,RAW_V043,development,P02,S_DEV_P02_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,LOITERING,35,8,NIGHT,false,Đứng tựa gần cửa / bước chậm loanh quanh không rời khỏi vùng ROI suốt >= 25 giây.
+44,V044,RAW_V044,development,P02,S_DEV_P02_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,NORMAL_PASSING,45,3,NIGHT,false,"Vừa đi ngang qua vừa cầm điện thoại/balo, bước đều không ngoái vào ổ khóa."
+45,V045,RAW_V045,development,P02,S_DEV_P02_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,60,5,NIGHT,true,Lục tìm chùm chìa khóa & loay hoay tra ổ khóa sát cửa >= 6 giây khi cửa đang khóa (Hard Negative).
+46,V046,RAW_V046,development,P03,S_DEV_P03_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,NORMAL_PASSING,35,4,DAY,false,"Đi bộ bình thường ngang qua hành lang trước cửa, không dừng lại."
+47,V047,RAW_V047,development,P03,S_DEV_P03_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,BRIEF_VISIT,45,8,DAY,true,Cúi buộc dây giày nhanh (~2 giây) ở mép thềm rồi đứng dậy đi tiếp (Hard Negative).
+48,V048,RAW_V048,development,P03,S_DEV_P03_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,BRIEF_VISIT,45,9,DAY,true,Shipper mang hộp hàng đặt trước thềm cửa (cúi <= 2.0s) rồi rời đi ngay (Hard Negative).
+49,V049,RAW_V049,development,P03,S_DEV_P03_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,PACING,35,7,DAY,false,"Bước vào vùng cửa 4 giây, đi ra ngoài khuất tầm, quay lại lần 2 và lần 3 dò xét."
+50,V050,RAW_V050,development,P03,S_DEV_P03_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,PACING,35,10,DAY,false,"Ghé nhìn ổ khóa, bỏ đi 5 giây rồi quay lại kiểm tra vùng cửa thêm 2 lượt."
+51,V051,RAW_V051,development,P03,S_DEV_P03_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,35,12,DAY,true,Lục tìm chùm chìa khóa & loay hoay tra ổ khóa sát cửa >= 6 giây khi cửa đang khóa (Hard Negative).
+52,V052,RAW_V052,development,P03,S_DEV_P03_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,35,8,DAY,false,Ngồi xổm hoặc cúi gập sát vùng ổ khóa thao tác tay liên tục >= 6-10 giây.
+53,V053,RAW_V053,development,P03,S_DEV_P03_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,LOITERING,60,6,DAY,false,Đứng nán lại trong vùng trước cửa liên tục >= 22-30 giây nhìn quanh chờ đợi.
+54,V054,RAW_V054,development,P03,S_DEV_P03_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,NORMAL_PASSING,35,8,DAY,false,Đi ngang qua từ trái sang phải rồi ra khỏi khung hình tự nhiên.
+55,V055,RAW_V055,development,P03,S_DEV_P03_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,LOITERING,60,11,DAY,false,Đứng tựa gần cửa / bước chậm loanh quanh không rời khỏi vùng ROI suốt >= 25 giây.
+56,V056,RAW_V056,development,P03,S_DEV_P03_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,LOITERING,45,5,NIGHT,true,Người quen đứng bấm điện thoại chờ mở cửa >= 24 giây (Hard Negative: expected_alert=WARNING).
+57,V057,RAW_V057,development,P03,S_DEV_P03_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,35,10,NIGHT,true,Lục tìm chùm chìa khóa & loay hoay tra ổ khóa sát cửa >= 6 giây khi cửa đang khóa (Hard Negative).
+58,V058,RAW_V058,development,P03,S_DEV_P03_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,NORMAL_PASSING,35,6,NIGHT,false,"Vừa đi ngang qua vừa cầm điện thoại/balo, bước đều không ngoái vào ổ khóa."
+59,V059,RAW_V059,development,P03,S_DEV_P03_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,PACING,60,10,NIGHT,false,"Ghé nhìn ổ khóa, bỏ đi 5 giây rồi quay lại kiểm tra vùng cửa thêm 2 lượt."
+60,V060,RAW_V060,development,P03,S_DEV_P03_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,45,11,NIGHT,false,Đứng cúi sát khe cửa / tay nắm cửa vặn thử và sờ ổ khóa kéo dài >= 7 giây.
+61,V061,RAW_V061,development,P03,S_DEV_P03_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,NORMAL_PASSING,35,10,NIGHT,false,Đi ngang qua từ trái sang phải rồi ra khỏi khung hình tự nhiên.
+62,V062,RAW_V062,development,P03,S_DEV_P03_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,BRIEF_VISIT,60,6,NIGHT,false,Ghé bấm chuông/gõ cửa đứng thẳng chờ 6-8 giây không có ai mở rồi rời đi.
+63,V063,RAW_V063,development,P03,S_DEV_P03_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,PACING,35,4,NIGHT,false,Đi qua đi lại đổi hướng >= 3 lần liên tiếp ngay sát trước cửa nhà.
+64,V064,RAW_V064,development,P03,S_DEV_P03_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,LOITERING,45,10,NIGHT,false,Đứng tựa gần cửa / bước chậm loanh quanh không rời khỏi vùng ROI suốt >= 25 giây.
+65,V065,RAW_V065,development,P03,S_DEV_P03_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,BRIEF_VISIT,60,3,NIGHT,true,Cúi buộc dây giày nhanh (~2 giây) ở mép thềm rồi đứng dậy đi tiếp (Hard Negative).
+66,V066,RAW_V066,development,P04,S_DEV_P04_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,LOITERING,45,11,DAY,false,Đứng nán lại trong vùng trước cửa liên tục >= 22-30 giây nhìn quanh chờ đợi.
+67,V067,RAW_V067,development,P04,S_DEV_P04_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,NORMAL_PASSING,60,3,DAY,false,Đi ngang qua từ trái sang phải rồi ra khỏi khung hình tự nhiên.
+68,V068,RAW_V068,development,P04,S_DEV_P04_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,BRIEF_VISIT,60,6,DAY,true,Shipper mang hộp hàng đặt trước thềm cửa (cúi <= 2.0s) rồi rời đi ngay (Hard Negative).
+69,V069,RAW_V069,development,P04,S_DEV_P04_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,LOITERING,60,3,DAY,false,Đứng tựa gần cửa / bước chậm loanh quanh không rời khỏi vùng ROI suốt >= 25 giây.
+70,V070,RAW_V070,development,P04,S_DEV_P04_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,60,5,DAY,false,Ngồi xổm hoặc cúi gập sát vùng ổ khóa thao tác tay liên tục >= 6-10 giây.
+71,V071,RAW_V071,development,P04,S_DEV_P04_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,45,10,DAY,true,Lục tìm chùm chìa khóa & loay hoay tra ổ khóa sát cửa >= 6 giây khi cửa đang khóa (Hard Negative).
+72,V072,RAW_V072,development,P04,S_DEV_P04_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,BRIEF_VISIT,45,9,DAY,true,Cúi buộc dây giày nhanh (~2 giây) ở mép thềm rồi đứng dậy đi tiếp (Hard Negative).
+73,V073,RAW_V073,development,P04,S_DEV_P04_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,NORMAL_PASSING,60,5,DAY,false,"Đi bộ bình thường ngang qua hành lang trước cửa, không dừng lại."
+74,V074,RAW_V074,development,P04,S_DEV_P04_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,PACING,60,9,DAY,false,"Bước vào vùng cửa 4 giây, đi ra ngoài khuất tầm, quay lại lần 2 và lần 3 dò xét."
+75,V075,RAW_V075,development,P04,S_DEV_P04_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,PACING,35,5,DAY,false,"Ghé nhìn ổ khóa, bỏ đi 5 giây rồi quay lại kiểm tra vùng cửa thêm 2 lượt."
+76,V076,RAW_V076,development,P04,S_DEV_P04_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,NORMAL_PASSING,45,10,NIGHT,false,"Đi bộ bình thường ngang qua hành lang trước cửa, không dừng lại."
+77,V077,RAW_V077,development,P04,S_DEV_P04_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,45,7,NIGHT,false,Đứng cúi sát khe cửa / tay nắm cửa vặn thử và sờ ổ khóa kéo dài >= 7 giây.
+78,V078,RAW_V078,development,P04,S_DEV_P04_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,PACING,60,5,NIGHT,false,"Bước vào vùng cửa 4 giây, đi ra ngoài khuất tầm, quay lại lần 2 và lần 3 dò xét."
+79,V079,RAW_V079,development,P04,S_DEV_P04_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,45,9,NIGHT,false,Ngồi xổm hoặc cúi gập sát vùng ổ khóa thao tác tay liên tục >= 6-10 giây.
+80,V080,RAW_V080,development,P04,S_DEV_P04_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,PACING,45,8,NIGHT,false,Đi qua đi lại đổi hướng >= 3 lần liên tiếp ngay sát trước cửa nhà.
+81,V081,RAW_V081,development,P04,S_DEV_P04_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,LOITERING,45,12,NIGHT,false,Đứng nán lại trong vùng trước cửa liên tục >= 22-30 giây nhìn quanh chờ đợi.
+82,V082,RAW_V082,development,P04,S_DEV_P04_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,BRIEF_VISIT,45,8,NIGHT,true,Shipper mang hộp hàng đặt trước thềm cửa (cúi <= 2.0s) rồi rời đi ngay (Hard Negative).
+83,V083,RAW_V083,development,P04,S_DEV_P04_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,LOITERING,60,5,NIGHT,true,Người quen đứng bấm điện thoại chờ mở cửa >= 24 giây (Hard Negative: expected_alert=WARNING).
+84,V084,RAW_V084,development,P04,S_DEV_P04_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,NORMAL_PASSING,45,12,NIGHT,false,"Vừa đi ngang qua vừa cầm điện thoại/balo, bước đều không ngoái vào ổ khóa."
+85,V085,RAW_V085,development,P04,S_DEV_P04_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,BRIEF_VISIT,60,5,NIGHT,false,Ghé bấm chuông/gõ cửa đứng thẳng chờ 6-8 giây không có ai mở rồi rời đi.
+86,V086,RAW_V086,development,P05,S_DEV_P05_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,LOITERING,60,11,DAY,false,Đứng tựa gần cửa / bước chậm loanh quanh không rời khỏi vùng ROI suốt >= 25 giây.
+87,V087,RAW_V087,development,P05,S_DEV_P05_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,NORMAL_PASSING,45,10,DAY,false,"Vừa đi ngang qua vừa cầm điện thoại/balo, bước đều không ngoái vào ổ khóa."
+88,V088,RAW_V088,development,P05,S_DEV_P05_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,60,7,DAY,false,Đứng cúi sát khe cửa / tay nắm cửa vặn thử và sờ ổ khóa kéo dài >= 7 giây.
+89,V089,RAW_V089,development,P05,S_DEV_P05_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,NORMAL_PASSING,35,11,DAY,false,Đi ngang qua từ trái sang phải rồi ra khỏi khung hình tự nhiên.
+90,V090,RAW_V090,development,P05,S_DEV_P05_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,PACING,60,8,DAY,false,Đi qua đi lại đổi hướng >= 3 lần liên tiếp ngay sát trước cửa nhà.
+91,V091,RAW_V091,development,P05,S_DEV_P05_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,LOITERING,35,6,DAY,true,Người quen đứng bấm điện thoại chờ mở cửa >= 24 giây (Hard Negative: expected_alert=WARNING).
+92,V092,RAW_V092,development,P05,S_DEV_P05_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,35,4,DAY,true,Lục tìm chùm chìa khóa & loay hoay tra ổ khóa sát cửa >= 6 giây khi cửa đang khóa (Hard Negative).
+93,V093,RAW_V093,development,P05,S_DEV_P05_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,BRIEF_VISIT,35,9,DAY,false,Ghé bấm chuông/gõ cửa đứng thẳng chờ 6-8 giây không có ai mở rồi rời đi.
+94,V094,RAW_V094,development,P05,S_DEV_P05_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,BRIEF_VISIT,60,6,DAY,true,Cúi buộc dây giày nhanh (~2 giây) ở mép thềm rồi đứng dậy đi tiếp (Hard Negative).
+95,V095,RAW_V095,development,P05,S_DEV_P05_DAY,DOOR_DEV,LOCKED_AFTER_PILOT,PACING,45,3,DAY,false,"Ghé nhìn ổ khóa, bỏ đi 5 giây rồi quay lại kiểm tra vùng cửa thêm 2 lượt."
+96,V096,RAW_V096,development,P05,S_DEV_P05_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,BRIEF_VISIT,45,9,NIGHT,true,Shipper mang hộp hàng đặt trước thềm cửa (cúi <= 2.0s) rồi rời đi ngay (Hard Negative).
+97,V097,RAW_V097,development,P05,S_DEV_P05_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,LOITERING,45,8,NIGHT,true,Người quen đứng bấm điện thoại chờ mở cửa >= 24 giây (Hard Negative: expected_alert=WARNING).
+98,V098,RAW_V098,development,P05,S_DEV_P05_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,NORMAL_PASSING,60,12,NIGHT,false,"Vừa đi ngang qua vừa cầm điện thoại/balo, bước đều không ngoái vào ổ khóa."
+99,V099,RAW_V099,development,P05,S_DEV_P05_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,NORMAL_PASSING,60,6,NIGHT,false,"Đi bộ bình thường ngang qua hành lang trước cửa, không dừng lại."
+100,V100,RAW_V100,development,P05,S_DEV_P05_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,PACING,45,4,NIGHT,false,Đi qua đi lại đổi hướng >= 3 lần liên tiếp ngay sát trước cửa nhà.
+101,V101,RAW_V101,development,P05,S_DEV_P05_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,PACING,45,5,NIGHT,false,"Bước vào vùng cửa 4 giây, đi ra ngoài khuất tầm, quay lại lần 2 và lần 3 dò xét."
+102,V102,RAW_V102,development,P05,S_DEV_P05_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,35,7,NIGHT,false,Ngồi xổm hoặc cúi gập sát vùng ổ khóa thao tác tay liên tục >= 6-10 giây.
+103,V103,RAW_V103,development,P05,S_DEV_P05_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,35,7,NIGHT,false,Đứng cúi sát khe cửa / tay nắm cửa vặn thử và sờ ổ khóa kéo dài >= 7 giây.
+104,V104,RAW_V104,development,P05,S_DEV_P05_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,BRIEF_VISIT,60,4,NIGHT,false,Ghé bấm chuông/gõ cửa đứng thẳng chờ 6-8 giây không có ai mở rồi rời đi.
+105,V105,RAW_V105,development,P05,S_DEV_P05_NIGHT,DOOR_DEV,LOCKED_AFTER_PILOT,LOITERING,60,9,NIGHT,false,Đứng nán lại trong vùng trước cửa liên tục >= 22-30 giây nhìn quanh chờ đợi.
+106,V106,RAW_V106,locked_test,P06,S_TEST_P06_DAY,DOOR_LOCKED_TEST,LOCKED_AFTER_PILOT,LOITERING,45,4,DAY,true,Người quen đứng bấm điện thoại chờ mở cửa >= 24 giây (Hard Negative: expected_alert=WARNING).
+107,V107,RAW_V107,locked_test,P06,S_TEST_P06_DAY,DOOR_LOCKED_TEST,LOCKED_AFTER_PILOT,BRIEF_VISIT,45,5,DAY,true,Shipper mang hộp hàng đặt trước thềm cửa (cúi <= 2.0s) rồi rời đi ngay (Hard Negative).
+108,V108,RAW_V108,locked_test,P06,S_TEST_P06_DAY,DOOR_LOCKED_TEST,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,45,6,DAY,false,Ngồi xổm hoặc cúi gập sát vùng ổ khóa thao tác tay liên tục >= 6-10 giây.
+109,V109,RAW_V109,locked_test,P06,S_TEST_P06_DAY,DOOR_LOCKED_TEST,LOCKED_AFTER_PILOT,BRIEF_VISIT,35,11,DAY,false,Ghé bấm chuông/gõ cửa đứng thẳng chờ 6-8 giây không có ai mở rồi rời đi.
+110,V110,RAW_V110,locked_test,P06,S_TEST_P06_DAY,DOOR_LOCKED_TEST,LOCKED_AFTER_PILOT,PACING,60,10,DAY,false,Đi qua đi lại đổi hướng >= 3 lần liên tiếp ngay sát trước cửa nhà.
+111,V111,RAW_V111,locked_test,P06,S_TEST_P06_DAY,DOOR_LOCKED_TEST,LOCKED_AFTER_PILOT,NORMAL_PASSING,45,9,DAY,false,"Vừa đi ngang qua vừa cầm điện thoại/balo, bước đều không ngoái vào ổ khóa."
+112,V112,RAW_V112,locked_test,P06,S_TEST_P06_DAY,DOOR_LOCKED_TEST,LOCKED_AFTER_PILOT,LOITERING,35,6,DAY,false,Đứng nán lại trong vùng trước cửa liên tục >= 22-30 giây nhìn quanh chờ đợi.
+113,V113,RAW_V113,locked_test,P06,S_TEST_P06_DAY,DOOR_LOCKED_TEST,LOCKED_AFTER_PILOT,PACING,35,8,DAY,false,"Bước vào vùng cửa 4 giây, đi ra ngoài khuất tầm, quay lại lần 2 và lần 3 dò xét."
+114,V114,RAW_V114,locked_test,P06,S_TEST_P06_DAY,DOOR_LOCKED_TEST,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,60,4,DAY,false,Đứng cúi sát khe cửa / tay nắm cửa vặn thử và sờ ổ khóa kéo dài >= 7 giây.
+115,V115,RAW_V115,locked_test,P06,S_TEST_P06_DAY,DOOR_LOCKED_TEST,LOCKED_AFTER_PILOT,NORMAL_PASSING,60,5,DAY,false,"Đi bộ bình thường ngang qua hành lang trước cửa, không dừng lại."
+116,V116,RAW_V116,locked_test,P06,S_TEST_P06_NIGHT,DOOR_LOCKED_TEST,LOCKED_AFTER_PILOT,NORMAL_PASSING,35,10,NIGHT,false,Đi ngang qua từ trái sang phải rồi ra khỏi khung hình tự nhiên.
+117,V117,RAW_V117,locked_test,P06,S_TEST_P06_NIGHT,DOOR_LOCKED_TEST,LOCKED_AFTER_PILOT,LOITERING,60,11,NIGHT,false,Đứng tựa gần cửa / bước chậm loanh quanh không rời khỏi vùng ROI suốt >= 25 giây.
+118,V118,RAW_V118,locked_test,P06,S_TEST_P06_NIGHT,DOOR_LOCKED_TEST,LOCKED_AFTER_PILOT,BRIEF_VISIT,60,10,NIGHT,true,Cúi buộc dây giày nhanh (~2 giây) ở mép thềm rồi đứng dậy đi tiếp (Hard Negative).
+119,V119,RAW_V119,locked_test,P06,S_TEST_P06_NIGHT,DOOR_LOCKED_TEST,LOCKED_AFTER_PILOT,PROLONGED_DOOR_INTERACTION,35,7,NIGHT,true,Lục tìm chùm chìa khóa & loay hoay tra ổ khóa sát cửa >= 6 giây khi cửa đang khóa (Hard Negative).
+120,V120,RAW_V120,locked_test,P06,S_TEST_P06_NIGHT,DOOR_LOCKED_TEST,LOCKED_AFTER_PILOT,PACING,45,7,NIGHT,false,"Ghé nhìn ổ khóa, bỏ đi 5 giây rồi quay lại kiểm tra vùng cửa thêm 2 lượt."

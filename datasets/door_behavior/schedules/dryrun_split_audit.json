@@ -1,0 +1,135 @@
+{
+  "pilot_24clips_summary": {
+    "total_clips": 24,
+    "num_connected_components": 4,
+    "note": "Development-only pilot clips across C1/C2/C3 camera configs; never mixed into final test."
+  },
+  "official_150clips_dryrun": {
+    "schedule_name": "official_150clips_8subjects",
+    "total_clips": 150,
+    "total_duration_sec": 7000,
+    "total_duration_min": 116.67,
+    "num_connected_components": 7,
+    "split_clip_counts": {
+      "test": 30,
+      "val": 20,
+      "train": 100
+    },
+    "duration_balance_per_class": {
+      "NORMAL_PASSING": {
+        "35": 10,
+        "45": 10,
+        "60": 10
+      },
+      "BRIEF_VISIT": {
+        "60": 10,
+        "45": 10,
+        "35": 10
+      },
+      "LOITERING": {
+        "60": 10,
+        "45": 10,
+        "35": 10
+      },
+      "PACING": {
+        "45": 10,
+        "60": 10,
+        "35": 10
+      },
+      "PROLONGED_DOOR_INTERACTION": {
+        "45": 10,
+        "60": 10,
+        "35": 10
+      }
+    },
+    "class_distribution_by_split": {
+      "train": {
+        "BRIEF_VISIT": 20,
+        "PACING": 20,
+        "LOITERING": 20,
+        "NORMAL_PASSING": 20,
+        "PROLONGED_DOOR_INTERACTION": 20
+      },
+      "val": {
+        "NORMAL_PASSING": 4,
+        "BRIEF_VISIT": 4,
+        "PROLONGED_DOOR_INTERACTION": 4,
+        "PACING": 4,
+        "LOITERING": 4
+      },
+      "test": {
+        "LOITERING": 6,
+        "PACING": 6,
+        "NORMAL_PASSING": 6,
+        "PROLONGED_DOOR_INTERACTION": 6,
+        "BRIEF_VISIT": 6
+      }
+    },
+    "zero_leakage_verified": true,
+    "zero_clip_length_shortcut_verified": true
+  },
+  "official_120clips_dryrun": {
+    "schedule_name": "official_120clips_6subjects",
+    "total_clips": 120,
+    "total_duration_sec": 5600,
+    "total_duration_min": 93.33,
+    "num_connected_components": 6,
+    "split_clip_counts": {
+      "test": 15,
+      "val": 20,
+      "train": 85
+    },
+    "duration_balance_per_class": {
+      "NORMAL_PASSING": {
+        "35": 8,
+        "60": 8,
+        "45": 8
+      },
+      "BRIEF_VISIT": {
+        "35": 8,
+        "45": 8,
+        "60": 8
+      },
+      "LOITERING": {
+        "35": 8,
+        "60": 8,
+        "45": 8
+      },
+      "PACING": {
+        "60": 8,
+        "45": 8,
+        "35": 8
+      },
+      "PROLONGED_DOOR_INTERACTION": {
+        "45": 8,
+        "60": 8,
+        "35": 8
+      }
+    },
+    "class_distribution_by_split": {
+      "train": {
+        "BRIEF_VISIT": 17,
+        "PROLONGED_DOOR_INTERACTION": 17,
+        "PACING": 17,
+        "LOITERING": 17,
+        "NORMAL_PASSING": 17
+      },
+      "val": {
+        "LOITERING": 4,
+        "NORMAL_PASSING": 4,
+        "BRIEF_VISIT": 4,
+        "PROLONGED_DOOR_INTERACTION": 4,
+        "PACING": 4
+      },
+      "test": {
+        "LOITERING": 3,
+        "BRIEF_VISIT": 3,
+        "PROLONGED_DOOR_INTERACTION": 3,
+        "PACING": 3,
+        "NORMAL_PASSING": 3
+      }
+    },
+    "zero_leakage_verified": true,
+    "zero_clip_length_shortcut_verified": true
+  }
+}

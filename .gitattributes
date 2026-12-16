@@ -1,0 +1,4 @@
+# Preserve exact LF bytes for SHA-256 checksummed model schemas & manifests across Windows/Linux/macOS
+backend/models/*.json text eol=lf
+docs/milestones/nhom_a/*.json text eol=lf
+*.bat text eol=crlf

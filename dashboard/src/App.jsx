@@ -78,7 +78,22 @@ export default function App() {
           </div>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 flex-wrap">
+          {status?.is_simulated && (
+            <div className="px-2.5 py-1 bg-amber-500/20 border border-amber-500/60 rounded-full text-amber-300 text-xs font-mono font-bold">
+              SIMULATION MODE
+            </div>
+          )}
+          {status?.engine_mode && (
+            <div className="px-2.5 py-1 bg-indigo-950 border border-indigo-700/70 rounded-lg text-indigo-300 text-xs font-mono">
+              Engine: {status.engine_mode}
+            </div>
+          )}
+          {status?.camera_health && status.camera_health !== 'CAMERA_NORMAL' && (
+            <div className="px-2.5 py-1 bg-amber-950/70 border border-amber-600/70 rounded-lg text-amber-300 text-xs font-mono">
+              {status.camera_health}
+            </div>
+          )}
           {status?.alarm_active && (
             <div className="flex items-center gap-2 px-3 py-1 bg-rose-600/20 border border-rose-500 rounded-full text-rose-400 text-xs font-bold animate-pulse">
               <BellRing className="w-4 h-4" />

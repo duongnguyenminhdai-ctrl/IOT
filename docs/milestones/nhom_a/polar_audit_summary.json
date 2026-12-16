@@ -1,0 +1,162 @@
+{
+  "dataset_name": "POLAR",
+  "dataset_doi": "10.17632/hvnsh7rwz7.1",
+  "archive_exists_locally": true,
+  "archive_sha256_verified_on_disk": "e234f867d6ea6c709effcb31896dcd5a98442f728a3647c3456b254eb73fce83",
+  "polar_manifest_csv_sha256": "3fb8ec42e29c9d5bd6e010c84c34f90c44b3d0f624fbacfc138c52bf1dbf61da",
+  "polar_poses_v2_npz_sha256": "450d0031754e95ea57ea887a92b51ffa66c70d2c689b95771cc98be38a2b756b",
+  "splits": {
+    "train": {
+      "raw": 21194,
+      "valid": 19083,
+      "dropped": 2111,
+      "coverage_pct": 90.04
+    },
+    "val": {
+      "raw": 7065,
+      "valid": 6391,
+      "dropped": 674,
+      "coverage_pct": 90.46
+    },
+    "test": {
+      "raw": 7065,
+      "valid": 6360,
+      "dropped": 705,
+      "coverage_pct": 90.02
+    }
+  },
+  "totals": {
+    "raw": 35324,
+    "valid": 31834,
+    "dropped": 3490,
+    "overall_coverage_pct": 90.12
+  },
+  "source_id_structure": {
+    "unique_source_image_ids": 35324,
+    "multi_crop_source_images": 0,
+    "leading_zero_source_ids": 0,
+    "underscore_source_ids": 35324,
+    "observed_cross_split_source_id_overlap": 0,
+    "observed_cross_split_exact_sha256_overlap": 0,
+    "audit_scope_note": "Zero overlap verified on source_image_id parsed from filename and exact image SHA-256. Does not prove person-identity disjointness across distinct source_image_ids or near-duplicate frames."
+  },
+  "per_class_retention_and_scale_modes": {
+    "bending": {
+      "raw_total": 3867,
+      "valid_kept": 3161,
+      "dropped": 706,
+      "kept_pct": 81.74,
+      "dropped_pct": 18.26,
+      "scale_modes_all_raw": {
+        "TORSO_SCALE_VALID": 2912,
+        "POSE_INVALID": 410,
+        "SHOULDER_SCALE_VALID": 456,
+        "NO_DETECTION": 89
+      }
+    },
+    "jumping": {
+      "raw_total": 3562,
+      "valid_kept": 3441,
+      "dropped": 121,
+      "kept_pct": 96.6,
+      "dropped_pct": 3.4,
+      "scale_modes_all_raw": {
+        "TORSO_SCALE_VALID": 3431,
+        "SHOULDER_SCALE_VALID": 16,
+        "NO_DETECTION": 20,
+        "POSE_INVALID": 95
+      }
+    },
+    "lying": {
+      "raw_total": 3581,
+      "valid_kept": 2431,
+      "dropped": 1150,
+      "kept_pct": 67.89,
+      "dropped_pct": 32.11,
+      "scale_modes_all_raw": {
+        "TORSO_SCALE_VALID": 1594,
+        "SHOULDER_SCALE_VALID": 1512,
+        "POSE_INVALID": 402,
+        "NO_DETECTION": 73
+      }
+    },
+    "running": {
+      "raw_total": 3685,
+      "valid_kept": 3496,
+      "dropped": 189,
+      "kept_pct": 94.87,
+      "dropped_pct": 5.13,
+      "scale_modes_all_raw": {
+        "TORSO_SCALE_VALID": 3441,
+        "POSE_INVALID": 149,
+        "SHOULDER_SCALE_VALID": 74,
+        "NO_DETECTION": 21
+      }
+    },
+    "sitting": {
+      "raw_total": 5101,
+      "valid_kept": 4827,
+      "dropped": 274,
+      "kept_pct": 94.63,
+      "dropped_pct": 5.37,
+      "scale_modes_all_raw": {
+        "SHOULDER_SCALE_VALID": 645,
+        "TORSO_SCALE_VALID": 4382,
+        "POSE_INVALID": 57,
+        "NO_DETECTION": 17
+      }
+    },
+    "squatting": {
+      "raw_total": 4253,
+      "valid_kept": 3960,
+      "dropped": 293,
+      "kept_pct": 93.11,
+      "dropped_pct": 6.89,
+      "scale_modes_all_raw": {
+        "TORSO_SCALE_VALID": 3826,
+        "POSE_INVALID": 130,
+        "SHOULDER_SCALE_VALID": 217,
+        "NO_DETECTION": 80
+      }
+    },
+    "standing": {
+      "raw_total": 4656,
+      "valid_kept": 4401,
+      "dropped": 255,
+      "kept_pct": 94.52,
+      "dropped_pct": 5.48,
+      "scale_modes_all_raw": {
+        "TORSO_SCALE_VALID": 4179,
+        "POSE_INVALID": 32,
+        "SHOULDER_SCALE_VALID": 419,
+        "NO_DETECTION": 26
+      }
+    },
+    "stretching": {
+      "raw_total": 3322,
+      "valid_kept": 3035,
+      "dropped": 287,
+      "kept_pct": 91.36,
+      "dropped_pct": 8.64,
+      "scale_modes_all_raw": {
+        "TORSO_SCALE_VALID": 2733,
+        "NO_DETECTION": 27,
+        "SHOULDER_SCALE_VALID": 469,
+        "POSE_INVALID": 93
+      }
+    },
+    "walking": {
+      "raw_total": 3297,
+      "valid_kept": 3082,
+      "dropped": 215,
+      "kept_pct": 93.48,
+      "dropped_pct": 6.52,
+      "scale_modes_all_raw": {
+        "TORSO_SCALE_VALID": 3069,
+        "POSE_INVALID": 162,
+        "NO_DETECTION": 36,
+        "SHOULDER_SCALE_VALID": 30
+      }
+    }
+  }
+}

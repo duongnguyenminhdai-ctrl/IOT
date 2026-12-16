@@ -1,0 +1,29 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "resolution": "1280x720",
+  "iterations": 50,
+  "M0": {
+    "mean_ms": 9.12,
+    "std_ms": 1.66,
+    "p95_ms": 12.58,
+    "throughput_fps": 109.63,
+    "peak_vram_mb": 44.46
+  },
+  "M1a": {
+    "mean_ms": 11.87,
+    "std_ms": 2.37,
+    "p95_ms": 18.08,
+    "throughput_fps": 84.26,
+    "peak_vram_mb": 45.46
+  },
+  "M1b": {
+    "mean_ms": 13.79,
+    "std_ms": 3.07,
+    "p95_ms": 19.59,
+    "throughput_fps": 72.52,
+    "peak_vram_mb": 58.11
+  },
+  "m1a_effective_mode": "M1a",
+  "m1b_effective_mode": "M1b",
+  "m1b_model_a_active": true
+}

@@ -1,0 +1,19 @@
+# Known Limitations & Scope Boundaries — Milestone `v0.1.0-group-a`
+
+1. **Chưa có cơ sở công bố hiệu quả phát hiện xâm nhập trên cửa nhà thật:**
+   - Ở mốc `v0.1.0-group-a` (Nhóm A), chỉ có **`Model A (PostureMLP v1.0, A9_projected_to_7)`** được huấn luyện và kiểm định thật trên tập dữ liệu công khai **POLAR** (`DOI: 10.17632/hvnsh7rwz7.1`).
+   - Các mô hình chuỗi thời gian **`M2 (WindowRandomForest)`**, **`Model B1 (TCN-Core 19ch / TCN-Full 22ch)`**, và **`Model B2 (MaskedTemporalAE)`** mới chỉ được kiểm thử toán học và **smoke-test cô lập** (`is_smoke_test: true` trong `experiments/smoke_test/`), tuyệt đối chưa huấn luyện trên video cửa thật và bị `ModelArtifactGuard` từ chối nạp vào runtime chính thức.
+2. **Giới hạn của `PostureMLP v1.0` trên khung xương 2D đơn lẻ:**
+   - Trên tập `POLAR Locked Test` (`7,065` ảnh gốc $\to$ `6,360` ảnh có pose hợp lệ = `90.02%` coverage), độ chính xác có điều kiện trên mẫu hợp lệ đạt **`66.60%`** (`4,236 / 6,360`), `Macro-F1 = 0.6416`, `Brier = 0.4527` (tương đương **`59.96%`** nếu tính toàn bộ `705` ảnh rớt pose là chưa phân loại thành công).
+   - Xét nhóm tư thế thấp `{BENDING, SQUATTING}` trên tập test hợp lệ: `Recall = 76.02%` (`66.36%` trên ảnh gốc), `Precision = 71.78%`, `FPR` trên riêng `STANDING` là `0.56%`, trên `WALKING` là `1.01%`, nhưng **`FPR` gộp trên toàn bộ 5 lớp ngoài nhóm là `8.61%`** (`425 / 4,938`, chủ yếu do `SITTING` không có ngữ cảnh ghế RGB nhầm sang `SQUATTING` `16.46%` và `OTHER` nhầm sang nhóm thấp `9.91%`). Do đó **không bao giờ dùng riêng `PostureMLP` đơn khung hình để kích hoạt báo động hay còi hú**.
+3. **Đóng góp dự báo của `F14` chưa có thí nghiệm Ablation loại bỏ đặc trưng:**
+   - Hệ số tương quan tuyến tính từng cặp Pearson của `F14` với `F1..F13` ở mức trung bình, nhưng tương quan cặp không loại trừ phụ thuộc phi tuyến/đa biến và chưa chứng minh `F14` làm tăng `Macro-F1`. Thí nghiệm đối chứng `14+14` vs `13+13` (bỏ `F14`) sẽ được thực hiện trên tập Development ở Nhóm B.
+4. **Khoảng cách góc nhìn camera (`Viewpoint Domain Shift`) & Heuristic `M1a/M1b`:**
+   - Tỷ số hình chiếu `F14 = d(S,H) / W_S` nhạy với góc chúc camera (`top-down`). Cần thực hiện bước chọn góc camera (`C1/C2/C3`) trên dữ liệu Development ở đầu Nhóm B (`Task B1`) trước khi quay chính thức.
+   - Các ngưỡng điểm của `compute_m1_heuristic_risk` và `EventStateMachine` (`WARNING 60`, `ALARM 80`, `CLEAR 45`, `2.5s`, `5.0s`) hiện là giả thuyết kỹ thuật, chưa hiệu chỉnh ROC/PR và chưa đo `FA/H` thực địa.
+5. **Giới hạn kiểm toán POLAR:**
+   - Kiểm toán `polar_manifest.csv` xác nhận `0` giao nhau về `source_image_id` (trích từ tên file) và `0` trùng mã băm SHA-256 nguyên văn giữa `train/val/test`, nhưng không thể chứng minh độc lập danh tính con người (`person identity`) giữa các ảnh nguồn khác tên hoặc ảnh gần trùng (`near-duplicate`).
+6. **Giới hạn phần cứng, mạng & kiểm thử chịu tải dài hạn ở mốc Nhóm A:**
+   - Chưa kết nối mạch vật lý `ESP32 + MC-38 + PIR`, chưa cài `Mosquitto Broker` thật trên máy host (con số `0.21 ms` chỉ là độ trễ socket TCP loopback nội bộ trong tiến trình Python), chưa điền `TELEGRAM_BOT_TOKEN` thật (con số `2,527.3 ms` chỉ là HTTPS RTT tới `api.telegram.org`), và chưa chạy kiểm thử chịu tải liên tục `60–120` phút (`P1-04`) trên webcam live.
+7. **Giới hạn phục hồi Working Tree trước `A0`:**
+   - Commit gốc của nhánh `main` là `9d4faf2060ca789b205c538f4c6271af3f0cd415`. Tại thời điểm bắt đầu `A0`, working tree có một số chỉnh sửa chưa commit từ Pha 0 (thiết lập môi trường Thành viên 2). Riêng `loitering_engine.py` được giữ nguyên từ Pha 0 nên đã trích xuất được bản vá `experiments/baselines/phase0_loitering_engine_from_main.patch`; các file cấu hình dùng chung được sửa tiếp trong `A1–A8` chỉ còn danh sách tên file trong `m0_git_status_before_nhom_a.txt`, không thể tái tạo nguyên trạng working tree trung gian trước `A0`.

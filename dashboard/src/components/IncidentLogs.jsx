@@ -6,6 +6,18 @@ export default function IncidentLogs({ incidents, onClearLogs }) {
 
   const getEventBadge = (type) => {
     switch (type) {
+      case 'NORMAL_PASSING':
+        return (
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            Đi Ngang Qua ({type})
+          </span>
+        );
+      case 'BRIEF_VISIT':
+        return (
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-300 border border-sky-500/20">
+            Ghé Cửa Ngắn ({type})
+          </span>
+        );
       case 'LOITERING':
         return (
           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
@@ -13,18 +25,34 @@ export default function IncidentLogs({ incidents, onClearLogs }) {
             Lảng Vảng ({type})
           </span>
         );
+      case 'PACING':
+        return (
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-orange-500/15 text-orange-300 border border-orange-500/30">
+            <UserX className="w-3.5 h-3.5" />
+            Qua Lại Thăm Dò ({type})
+          </span>
+        );
+      case 'PROLONGED_DOOR_INTERACTION':
+        return (
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30">
+            <AlertOctagon className="w-3.5 h-3.5" />
+            Tương Tác Cửa Kéo Dài ({type})
+          </span>
+        );
       case 'DOOR_BREACH':
+      case 'UNEXPECTED_DOOR_OPEN':
         return (
           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20">
             <AlertOctagon className="w-3.5 h-3.5" />
-            Cạy/Mở Cửa ({type})
+            Mở Cửa Trái Phép ({type})
           </span>
         );
       case 'MANUAL_ALARM':
+      case 'PANIC':
         return (
           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-purple-500/10 text-purple-400 border border-purple-500/20">
             <AlertCircle className="w-3.5 h-3.5" />
-            Báo Động Khẩn
+            Báo Động Khẩn ({type})
           </span>
         );
       default:
@@ -45,6 +73,11 @@ export default function IncidentLogs({ incidents, onClearLogs }) {
           <span className="bg-slate-800 text-slate-300 text-xs px-2 py-0.5 rounded-full font-mono">
             {incidents?.length || 0}
           </span>
+          {incidents?.some((it) => it.is_simulated) && (
+            <span className="bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[11px] px-2 py-0.5 rounded-full font-mono">
+              SIMULATION: {incidents.filter((it) => it.is_simulated).length}
+            </span>
+          )}
         </div>
         {incidents && incidents.length > 0 && (
           <button
@@ -82,7 +115,14 @@ export default function IncidentLogs({ incidents, onClearLogs }) {
                     {log.timestamp}
                   </td>
                   <td className="px-4 py-3 whitespace-nowrap">
-                    {getEventBadge(log.event_type)}
+                    <div className="flex items-center gap-1.5">
+                      {getEventBadge(log.event_type)}
+                      {log.is_simulated && (
+                        <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40">
+                          SIMULATION
+                        </span>
+                      )}
+                    </div>
                   </td>
                   <td className="px-4 py-3 text-slate-200 max-w-xs truncate">
                     {log.description}
