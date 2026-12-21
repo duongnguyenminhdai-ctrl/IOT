@@ -31,7 +31,10 @@ def describe(points):
 def main():
     OUT.mkdir(exist_ok=True, parents=True)
     points, meta = defaultdict(list), {}
-    with (RAW / 'Loitering/dataset/annotations_loitering.csv').open() as f:
+    source = RAW.parents[2] / 'loitering/dataset/annotations_loitering.csv'
+    if not source.is_file():
+        source = RAW / 'Loitering/dataset/annotations_loitering.csv'
+    with source.open() as f:
         for r in csv.DictReader(f):
             k = r['id']
             info = (r['folder'], r['clip'], int(r['loitering']))

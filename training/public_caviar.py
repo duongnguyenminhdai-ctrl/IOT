@@ -18,7 +18,7 @@ def main():
     with (OUT / f'caviar_{size}.csv').open('w', newline='') as f:
         writer = csv.writer(f)
         writer.writerow(['video', 'start', 'frames', 'tracks', 'usable_tracks'])
-        for r in read(RAW / 'video_inventory.csv'):
+        for r in read(RAW / 'caviar_inventory.csv'):
             path = Path(r['file'].replace(chr(92), '/'))
             if path.parts[0] != 'CAVIAR':
                 continue

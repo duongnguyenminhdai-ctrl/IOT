@@ -2,3 +2,10 @@
 backend/models/*.json text eol=lf
 docs/milestones/nhom_a/*.json text eol=lf
 *.bat text eol=crlf
+datasets/polar/raw/cropped.zip filter=lfs diff=lfs merge=lfs -text
+datasets/polar/metadata/polar_manifest.csv -text whitespace=cr-at-eol
+datasets/polar/processed/*.npz binary
+datasets/loitering/dataset/** binary
+datasets/door_behavior/raw_videos/public/CAVIAR/** binary
+datasets/door_behavior/raw_videos/public/caviar_inventory.csv text eol=lf
+datasets/door_behavior/sequences/public_v1/*.csv binary
