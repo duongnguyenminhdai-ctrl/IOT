@@ -1,0 +1,142 @@
+{
+  "training_run_id": "polar_20261216_040457_cdb58c",
+  "selected_variant": "A9_projected_to_7",
+  "parameter_count": 4425,
+  "single_sample_inference_ms": 0.2419,
+  "learned_fallback_alpha": 1.6699,
+  "fallback_ablation_val_macro_f1": {
+    "no_fallback": 0.461,
+    "fixed_1.45": 0.4882,
+    "learned_median_1.6699": 0.4942
+  },
+  "f14_max_abs_correlation_with_f1_f13": {
+    "feature": "shoulder_hip_width_ratio",
+    "pearson_r": 0.4231
+  },
+  "validation_comparison_7class_space": {
+    "A7": {
+      "macro_f1": 0.6559,
+      "brier": 0.4514
+    },
+    "A9_to_7": {
+      "macro_f1": 0.6612,
+      "brier": 0.4393,
+      "raw_9class_macro_f1": 0.6213
+    }
+  },
+  "locked_test_metrics_7class": {
+    "macro_f1": 0.6416,
+    "brier": 0.4527,
+    "accuracy": 0.666,
+    "per_class": {
+      "STANDING": {
+        "precision": 0.6013986013986014,
+        "recall": 0.6786922209695603,
+        "f1-score": 0.6377118644067796,
+        "support": 887.0
+      },
+      "WALKING": {
+        "precision": 0.6178861788617886,
+        "recall": 0.5100671140939598,
+        "f1-score": 0.5588235294117647,
+        "support": 596.0
+      },
+      "BENDING": {
+        "precision": 0.6321167883211679,
+        "recall": 0.6883942766295708,
+        "f1-score": 0.6590563165905632,
+        "support": 629.0
+      },
+      "SQUATTING": {
+        "precision": 0.6406820950060901,
+        "recall": 0.6633039092055486,
+        "f1-score": 0.6517967781908303,
+        "support": 793.0
+      },
+      "SITTING": {
+        "precision": 0.639344262295082,
+        "recall": 0.558282208588957,
+        "f1-score": 0.5960698689956332,
+        "support": 978.0
+      },
+      "LYING": {
+        "precision": 0.5825602968460112,
+        "recall": 0.6840958605664488,
+        "f1-score": 0.6292585170340681,
+        "support": 459.0
+      },
+      "OTHER": {
+        "precision": 0.7677845528455285,
+        "recall": 0.7487611496531219,
+        "f1-score": 0.7581535373808329,
+        "support": 2018.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        602,
+        116,
+        4,
+        1,
+        46,
+        18,
+        100
+      ],
+      [
+        175,
+        304,
+        4,
+        2,
+        10,
+        1,
+        100
+      ],
+      [
+        16,
+        4,
+        433,
+        50,
+        38,
+        36,
+        52
+      ],
+      [
+        19,
+        1,
+        72,
+        526,
+        90,
+        26,
+        59
+      ],
+      [
+        93,
+        17,
+        25,
+        136,
+        546,
+        63,
+        98
+      ],
+      [
+        9,
+        2,
+        30,
+        23,
+        33,
+        314,
+        48
+      ],
+      [
+        87,
+        48,
+        117,
+        83,
+        91,
+        81,
+        1511
+      ]
+    ]
+  },
+  "total_train_pipeline_sec": 66.7
+}

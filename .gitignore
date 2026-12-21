@@ -2,6 +2,7 @@
 backend/venv/
 backend/.venv/
 **/__pycache__/
+**/.pytest_cache/
 *.py[cod]
 *$py.class
 *.pt
@@ -9,9 +10,29 @@ backend/.venv/
 
 # SQLite Database & Storage
 backend/data/*.db
+backend/data/backups/*.db
+backend/data/*.jpg
 backend/data/snapshots/*.jpg
 backend/data/snapshots/*.png
 backend/.env
+backend/models/*.pt
+backend/models/*.joblib
+backend/models/*.npz
+!backend/models/posture_mlp.pt
+!backend/models/posture_scaler.npz
+datasets/polar/raw/
+datasets/polar/processed/
+datasets/polar/metadata/*.csv
+datasets/door_behavior/raw_videos/
+datasets/door_behavior/sequences/
+datasets/synthetic/
+experiments/smoke_test/
+experiments/p0_audit_before_fix/
+experiments/endurance_m1b/
+
+# Local acceptance & GPT review reports (kept on local disk, excluded from remote push)
+BAO_CAO_*.md
+PLAN_*.md
 
 # Node & Frontend
 dashboard/node_modules/

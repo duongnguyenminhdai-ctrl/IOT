@@ -1,0 +1,160 @@
+{
+  "dataset_name": "POLAR",
+  "dataset_doi": "10.17632/hvnsh7rwz7.1",
+  "archive_sha256": "e234f867d6ea6c709effcb31896dcd5a98442f728a3647c3456b254eb73fce83",
+  "dataset_manifest_sha256": "3fb8ec42e29c9d5bd6e010c84c34f90c44b3d0f624fbacfc138c52bf1dbf61da",
+  "total_samples": 35324,
+  "matched_samples": 35324,
+  "unmatched_samples": 0,
+  "ambiguous_samples": 0,
+  "corrupted_images": 0,
+  "duplicate_images": 0,
+  "raw_cross_split_duplicates": 0,
+  "raw_cross_split_source_overlap": 0,
+  "quarantined_cross_split_samples": 0,
+  "cross_split_duplicates": 0,
+  "cross_split_source_overlap": 0,
+  "nan_or_inf_features": 0,
+  "missing_pose_samples": 389,
+  "multi_person_samples": 1038,
+  "invalid_pose_samples": 3101,
+  "valid_train_samples": 19083,
+  "valid_val_samples": 6391,
+  "valid_test_samples": 6360,
+  "class_distribution": {
+    "train": {
+      "raw_total": {
+        "bending": 2304,
+        "jumping": 2125,
+        "lying": 2210,
+        "running": 2230,
+        "sitting": 3043,
+        "squatting": 2584,
+        "standing": 2740,
+        "stretching": 1956,
+        "walking": 2002
+      },
+      "usable_9class": {
+        "bending": 1889,
+        "jumping": 2051,
+        "lying": 1477,
+        "running": 2120,
+        "sitting": 2887,
+        "squatting": 2401,
+        "standing": 2593,
+        "stretching": 1785,
+        "walking": 1880
+      },
+      "usable_7class": {
+        "BENDING": 1889,
+        "OTHER": 5956,
+        "LYING": 1477,
+        "SITTING": 2887,
+        "SQUATTING": 2401,
+        "STANDING": 2593,
+        "WALKING": 1880
+      },
+      "dropped_by_9class": {
+        "bending": 415,
+        "jumping": 74,
+        "lying": 733,
+        "running": 110,
+        "sitting": 156,
+        "squatting": 183,
+        "standing": 147,
+        "stretching": 171,
+        "walking": 122
+      }
+    },
+    "val": {
+      "raw_total": {
+        "bending": 788,
+        "jumping": 750,
+        "lying": 695,
+        "running": 716,
+        "sitting": 1015,
+        "squatting": 815,
+        "standing": 980,
+        "stretching": 652,
+        "walking": 654
+      },
+      "usable_9class": {
+        "bending": 643,
+        "jumping": 729,
+        "lying": 495,
+        "running": 685,
+        "sitting": 962,
+        "squatting": 766,
+        "standing": 921,
+        "stretching": 584,
+        "walking": 606
+      },
+      "usable_7class": {
+        "BENDING": 643,
+        "OTHER": 1998,
+        "LYING": 495,
+        "SITTING": 962,
+        "SQUATTING": 766,
+        "STANDING": 921,
+        "WALKING": 606
+      },
+      "dropped_by_9class": {
+        "bending": 145,
+        "jumping": 21,
+        "lying": 200,
+        "running": 31,
+        "sitting": 53,
+        "squatting": 49,
+        "standing": 59,
+        "stretching": 68,
+        "walking": 48
+      }
+    },
+    "test": {
+      "raw_total": {
+        "bending": 775,
+        "jumping": 687,
+        "lying": 676,
+        "running": 739,
+        "sitting": 1043,
+        "squatting": 854,
+        "standing": 936,
+        "stretching": 714,
+        "walking": 641
+      },
+      "usable_9class": {
+        "bending": 629,
+        "jumping": 661,
+        "lying": 459,
+        "running": 691,
+        "sitting": 978,
+        "squatting": 793,
+        "standing": 887,
+        "stretching": 666,
+        "walking": 596
+      },
+      "usable_7class": {
+        "BENDING": 629,
+        "OTHER": 2018,
+        "LYING": 459,
+        "SITTING": 978,
+        "SQUATTING": 793,
+        "STANDING": 887,
+        "WALKING": 596
+      },
+      "dropped_by_9class": {
+        "bending": 146,
+        "jumping": 26,
+        "lying": 217,
+        "running": 48,
+        "sitting": 65,
+        "squatting": 61,
+        "standing": 49,
+        "stretching": 48,
+        "walking": 45
+      }
+    }
+  },
+  "processing_time_sec": 52.79,
+  "audit_status": "PASS"
+}

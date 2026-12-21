@@ -26,7 +26,7 @@ timeout /t 2 /nobreak >nul
 
 :: 2. Khoi dong Backend FastAPI (uu tien Python 3.12 cho YOLOv8/OpenCV)
 echo [2/3] Dang khoi dong Edge AI Backend (FastAPI + YOLOv8)...
-start "FastAPI Edge Server" cmd /k "cd backend && (if not exist venv (py -3.12 -m venv venv && call venv\Scripts\activate && pip install -r requirements.txt) else (call venv\Scripts\activate)) && python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+start "FastAPI Edge Server" cmd /k "cd backend && (if not exist venv (py -3.12 -m venv venv && venv\Scripts\python.exe -m pip install -r requirements.txt)) && venv\Scripts\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port 8000"
 
 timeout /t 3 /nobreak >nul
 

@@ -1,0 +1,214 @@
+{
+  "milestone": "v0.1.0-group-a",
+  "training_run_id": "polar_20261216_040457_cdb58c",
+  "selected_variant": "A9_projected_to_7",
+  "weights_sha256": "51a4eeecbb198ac3241842474396f8c0bbd0056d3e07b534d942f4ee3c4188f5",
+  "parameter_count": 4425,
+  "f14_correlation_audit": {
+    "raw_zero_filled_max_abs_pearson": {
+      "feature": "shoulder_hip_width_ratio",
+      "pearson_r": 0.4231
+    },
+    "pairwise_valid_only_max_abs_pearson": {
+      "feature": "left_wrist_height",
+      "pearson_r": 0.1987,
+      "n_pairs": 15934
+    },
+    "all_pairwise_valid_correlations_with_f14": {
+      "torso_tilt_sin": {
+        "pearson_r": -0.0015,
+        "n_pairs": 16304
+      },
+      "torso_tilt_cos": {
+        "pearson_r": -0.138,
+        "n_pairs": 16304
+      },
+      "head_shoulder_dist": {
+        "pearson_r": 0.0335,
+        "n_pairs": 14897
+      },
+      "head_hip_dist": {
+        "pearson_r": 0.0519,
+        "n_pairs": 14897
+      },
+      "left_elbow_angle": {
+        "pearson_r": 0.0086,
+        "n_pairs": 15648
+      },
+      "right_elbow_angle": {
+        "pearson_r": 0.0296,
+        "n_pairs": 15676
+      },
+      "left_wrist_height": {
+        "pearson_r": 0.1987,
+        "n_pairs": 15934
+      },
+      "right_wrist_height": {
+        "pearson_r": 0.1842,
+        "n_pairs": 15942
+      },
+      "left_knee_angle": {
+        "pearson_r": -0.0358,
+        "n_pairs": 10912
+      },
+      "right_knee_angle": {
+        "pearson_r": -0.0185,
+        "n_pairs": 10908
+      },
+      "left_hip_ankle_ratio": {
+        "pearson_r": -0.0892,
+        "n_pairs": 11003
+      },
+      "right_hip_ankle_ratio": {
+        "pearson_r": -0.0679,
+        "n_pairs": 11035
+      },
+      "shoulder_hip_width_ratio": {
+        "pearson_r": -0.1238,
+        "n_pairs": 15900
+      }
+    },
+    "scientific_interpretation": "Pairwise linear correlation with F14 is moderate, not near 1.0; however, pairwise Pearson does not exclude nonlinear/multivariate dependence and does not by itself prove predictive gain (requires 14+14 vs 13+13 feature ablation)."
+  },
+  "locked_test_set_7class": {
+    "raw_test_images": 7065,
+    "valid_pose_test_samples": 6360,
+    "dropped_test_images": 705,
+    "test_pose_coverage_pct": 90.02,
+    "correct_predictions": 4236,
+    "conditional_accuracy_on_valid_pose": 0.666038,
+    "conditional_accuracy_pct": 66.6,
+    "end_to_end_accuracy_on_raw_images_if_dropped_counted_unsuccessful_pct": 59.96,
+    "macro_f1": 0.641553,
+    "multiclass_brier_score": 0.4527,
+    "per_class": {
+      "STANDING": {
+        "precision": 0.6013986013986014,
+        "recall": 0.6786922209695603,
+        "f1-score": 0.6377118644067796,
+        "support": 887.0
+      },
+      "WALKING": {
+        "precision": 0.6178861788617886,
+        "recall": 0.5100671140939598,
+        "f1-score": 0.5588235294117647,
+        "support": 596.0
+      },
+      "BENDING": {
+        "precision": 0.6321167883211679,
+        "recall": 0.6883942766295708,
+        "f1-score": 0.6590563165905632,
+        "support": 629.0
+      },
+      "SQUATTING": {
+        "precision": 0.6406820950060901,
+        "recall": 0.6633039092055486,
+        "f1-score": 0.6517967781908303,
+        "support": 793.0
+      },
+      "SITTING": {
+        "precision": 0.639344262295082,
+        "recall": 0.558282208588957,
+        "f1-score": 0.5960698689956332,
+        "support": 978.0
+      },
+      "LYING": {
+        "precision": 0.5825602968460112,
+        "recall": 0.6840958605664488,
+        "f1-score": 0.6292585170340681,
+        "support": 459.0
+      },
+      "OTHER": {
+        "precision": 0.7677845528455285,
+        "recall": 0.7487611496531219,
+        "f1-score": 0.7581535373808329,
+        "support": 2018.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        602,
+        116,
+        4,
+        1,
+        46,
+        18,
+        100
+      ],
+      [
+        175,
+        304,
+        4,
+        2,
+        10,
+        1,
+        100
+      ],
+      [
+        16,
+        4,
+        433,
+        50,
+        38,
+        36,
+        52
+      ],
+      [
+        19,
+        1,
+        72,
+        526,
+        90,
+        26,
+        59
+      ],
+      [
+        93,
+        17,
+        25,
+        136,
+        546,
+        63,
+        98
+      ],
+      [
+        9,
+        2,
+        30,
+        23,
+        33,
+        314,
+        48
+      ],
+      [
+        87,
+        48,
+        117,
+        83,
+        91,
+        81,
+        1511
+      ]
+    ]
+  },
+  "low_posture_group_bending_squatting_analysis": {
+    "tp": 1081,
+    "fn": 341,
+    "fp": 425,
+    "tn": 4513,
+    "precision_pct": 71.78,
+    "recall_on_valid_pose_pct": 76.02,
+    "recall_on_raw_test_images_pct": 66.36,
+    "f1_pct": 73.84,
+    "fpr_across_all_5_non_target_valid_classes_pct": 8.61,
+    "specificity_across_all_5_non_target_valid_classes_pct": 91.39,
+    "per_non_target_class_false_low_rate_pct": {
+      "STANDING": 0.56,
+      "WALKING": 1.01,
+      "SITTING": 16.46,
+      "LYING": 11.55,
+      "OTHER": 9.91
+    },
+    "scope_warning": "Frame-level posture group FPR (8.61% across all 5 non-target classes; 0.56% STANDING, 1.01% WALKING) is NOT system false-alarm rate or FA/H."
+  }
+}

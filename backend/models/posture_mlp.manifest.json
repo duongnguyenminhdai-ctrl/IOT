@@ -1,0 +1,131 @@
+{
+  "milestone": "v0.1.0-group-a",
+  "model_name": "PostureMLP",
+  "model_version": "1.0.0",
+  "selected_variant": "A9_projected_to_7",
+  "schema_version": "2.0.0",
+  "geometry_version": "2.0.0",
+  "training_run_id": "polar_20261216_040457_cdb58c",
+  "training_source": "POLAR",
+  "dataset_doi": "10.17632/hvnsh7rwz7.1",
+  "archive_sha256": "e234f867d6ea6c709effcb31896dcd5a98442f728a3647c3456b254eb73fce83",
+  "dataset_manifest_sha256": "3fb8ec42e29c9d5bd6e010c84c34f90c44b3d0f624fbacfc138c52bf1dbf61da",
+  "processed_dataset_sha256": "450d0031754e95ea57ea887a92b51ffa66c70d2c689b95771cc98be38a2b756b",
+  "weights_sha256": "51a4eeecbb198ac3241842474396f8c0bbd0056d3e07b534d942f4ee3c4188f5",
+  "feature_schema_sha256": "535e9ed07a1e736b787768af9afc7c56a19f442ff6e885767a90d64577ebb9ff",
+  "scaler_sha256": "8a2d12571b11cd95906d08689254d652d79107a4cba3768eb5ffba5f59f0d7b2",
+  "pose_backbone": "yolov8n-pose.pt",
+  "pose_backbone_sha256": "c6fa93dd1ee4a2c18c900a45c1d864a1c6f7aba75d84f91648a30b7fb641d212",
+  "m0_detector": "yolov8n.pt",
+  "m0_detector_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "ultralytics_version": "8.4.231",
+  "pytorch_version": "2.11.0+cu128",
+  "inference_imgsz": {
+    "polar_crop_extraction": 384,
+    "runtime_tracker_default": 640
+  },
+  "detector_conf_threshold": {
+    "polar_crop_extraction": 0.25,
+    "runtime_tracker_default": 0.45
+  },
+  "keypoint_conf_threshold": 0.4,
+  "min_valid_features_gate": 4,
+  "bone_min_thresholds_px": {
+    "min_torso_px": 12.0,
+    "min_shoulder_px": 12.0,
+    "min_hip_width_px": 8.0,
+    "min_upper_bone_px": 6.0,
+    "min_lower_bone_px": 8.0
+  },
+  "fallback_alpha": 1.6698999404907227,
+  "learned_fallback_alpha": 1.6699,
+  "input_dimensions": 28,
+  "output_dimensions": 9,
+  "interface_output_dimensions": 7,
+  "native_dimensions": [
+    28,
+    9
+  ],
+  "projected_dimensions": 7,
+  "labels": [
+    "bending",
+    "jumping",
+    "lying",
+    "running",
+    "sitting",
+    "squatting",
+    "standing",
+    "stretching",
+    "walking"
+  ],
+  "native_labels": [
+    "bending",
+    "jumping",
+    "lying",
+    "running",
+    "sitting",
+    "squatting",
+    "standing",
+    "stretching",
+    "walking"
+  ],
+  "projected_labels": [
+    "STANDING",
+    "WALKING",
+    "BENDING",
+    "SQUATTING",
+    "SITTING",
+    "LYING",
+    "OTHER"
+  ],
+  "projection_map": {
+    "STANDING": [
+      "standing"
+    ],
+    "WALKING": [
+      "walking"
+    ],
+    "BENDING": [
+      "bending"
+    ],
+    "SQUATTING": [
+      "squatting"
+    ],
+    "SITTING": [
+      "sitting"
+    ],
+    "LYING": [
+      "lying"
+    ],
+    "OTHER": [
+      "running",
+      "jumping",
+      "stretching"
+    ]
+  },
+  "training_git_base_head": "9d4faf2060ca789b205c538f4c6271af3f0cd415",
+  "training_seed": 42,
+  "hyperparameters": {
+    "architecture": "Linear(28,64)->LayerNorm(64)->GELU->Dropout(0.2)->Linear(64,32)->LayerNorm(32)->GELU->Linear(32,9)",
+    "dropout": 0.2,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 256,
+    "max_epochs": 45,
+    "early_stopping_patience": 8,
+    "class_weighting": "inverse_sqrt_frequency_mean_normalized",
+    "augmentation": {
+      "refresh_every_n_epochs": 3,
+      "horizontal_flip_prob": 0.5,
+      "lower_body_clip_prob": 0.25,
+      "single_joint_drop_prob": 0.15,
+      "gaussian_jitter_rel_wh": 0.012
+    }
+  },
+  "parameter_count": 4425,
+  "single_sample_inference_ms": 0.2419,
+  "artifact_type": "production_candidate",
+  "is_smoke_test": false,
+  "validation_status": "PASSED"
+}
