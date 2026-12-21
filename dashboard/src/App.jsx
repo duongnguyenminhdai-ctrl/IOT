@@ -460,6 +460,7 @@ export default function App() {
                 <div className="haven-bento-grid">
                   <div className="haven-col-left">
                     <CameraCard
+                      status={status}
                       streamKey={streamKey}
                       onRefreshStream={() => setStreamKey(Date.now())}
                       alarmActive={alarmActive}

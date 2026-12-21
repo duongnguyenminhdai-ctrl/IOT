@@ -5,6 +5,8 @@ export default function SensorStatusCard({ status, dipping, highlighted, introRe
   const doorOpen = status?.door_state === 'OPEN';
   const pirMotion = status?.pir_state === 'MOTION';
   const mqttOnline = status?.mqtt_connected ?? false;
+  const cameraOnly = status?.iot_source === 'disabled';
+  const hasSensors = mqttOnline || status?.is_simulated;
 
   return (
     <section
@@ -42,7 +44,7 @@ export default function SensorStatusCard({ status, dipping, highlighted, introRe
 
         <span className={`haven-mqtt-chip ${mqttOnline ? 'is-online' : 'is-offline'}`}>
           <span className="haven-mqtt-dot" aria-hidden="true" />
-          {mqttOnline ? 'MQTT' : 'Offline'}
+          {cameraOnly ? 'Camera' : status?.is_simulated ? 'Mô phỏng' : mqttOnline ? 'MQTT' : 'Offline'}
         </span>
       </div>
 
@@ -50,13 +52,13 @@ export default function SensorStatusCard({ status, dipping, highlighted, introRe
         <div className="haven-sensor-row">
           <span>MC-38 (GPIO 14)</span>
           <strong className={doorOpen ? 'val-alert' : 'val-ok'}>
-            {doorOpen ? 'ĐANG MỞ' : 'ĐÃ ĐÓNG'}
+            {hasSensors ? (doorOpen ? 'ĐANG MỞ' : 'ĐÃ ĐÓNG') : '—'}
           </strong>
         </div>
         <div className="haven-sensor-row">
           <span>PIR (GPIO 13)</span>
           <strong className={pirMotion ? 'val-warn' : 'val-ok'}>
-            {pirMotion ? 'CHUYỂN ĐỘNG' : 'YÊN TĨNH'}
+            {hasSensors ? (pirMotion ? 'CHUYỂN ĐỘNG' : 'YÊN TĨNH') : '—'}
           </strong>
         </div>
       </div>
@@ -64,10 +66,10 @@ export default function SensorStatusCard({ status, dipping, highlighted, introRe
       <div className="haven-card-bottom">
         <div className="haven-card-labels">
           <h3 className="haven-card-title">
-            {doorOpen ? 'Cửa đang mở!' : 'Cảm biến ESP32'}
+            {cameraOnly ? 'Chỉ dùng camera' : hasSensors && doorOpen ? 'Cửa đang mở!' : 'Cảm biến ESP32'}
           </h3>
           <span className="haven-card-sub">
-            {mqttOnline ? 'Đồng bộ LAN · Cổng 1883' : 'Chưa nối Mosquitto Broker'}
+            {cameraOnly ? 'Cảm biến đang tắt' : status?.is_simulated ? 'Dữ liệu mô phỏng' : mqttOnline ? 'Đồng bộ LAN · Cổng 1883' : 'Chưa nối Mosquitto Broker'}
           </span>
         </div>
       </div>

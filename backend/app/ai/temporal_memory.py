@@ -185,6 +185,7 @@ class TemporalMemoryManager:
         posture_probs_7: np.ndarray,
         roi_polygon: Optional[np.ndarray],
         interaction_polygon: Optional[np.ndarray] = None,
+        anchor_valid: bool = True,
     ) -> TemporalSnapshot:
         roi_center, roi_diag = self._polygon_metrics(roi_polygon)
         inter_poly = interaction_polygon if (interaction_polygon is not None and len(interaction_polygon) >= 3) else roi_polygon
@@ -213,7 +214,7 @@ class TemporalMemoryManager:
             signed_dist = float(cv2.pointPolygonTest(roi_polygon, (ax, ay), True))
 
         hysteresis_margin = -0.025 * roi_diag
-        raw_inside = (signed_dist >= 0.0) or (st.inside_roi and signed_dist >= hysteresis_margin)
+        raw_inside = anchor_valid and ((signed_dist >= 0.0) or (st.inside_roi and signed_dist >= hysteresis_margin))
 
         if raw_inside:
             st.outside_since_ts = None

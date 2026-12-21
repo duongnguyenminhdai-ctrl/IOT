@@ -1,4 +1,5 @@
 import cv2
+import numpy as np
 import time
 import logging
 from fastapi import APIRouter, HTTPException
@@ -18,6 +19,21 @@ router = APIRouter(prefix="/api/stream", tags=["Stream"])
 
 class ROIPointsPayload(BaseModel):
     points: List[Tuple[float, float]]
+
+
+def validate_polygon(points):
+    if not 3 <= len(points) <= 8 or not all(0 <= v <= 1 for p in points for v in p):
+        raise HTTPException(400, "Expected 3 to 8 normalized vertices")
+    if cv2.contourArea(np.asarray(points, np.float32)) < 0.0001:
+        raise HTTPException(400, "Polygon area too small")
+
+
+@router.post("/lock_zone")
+def set_lock_zone(payload: ROIPointsPayload):
+    if payload.points:
+        validate_polygon(payload.points)
+    behavior_engine.set_lock_zone(payload.points)
+    return {"points": payload.points}
 
 
 def generate_video_frames():
@@ -73,11 +89,12 @@ def get_roi():
 @router.post("/roi")
 def set_roi(payload: ROIPointsPayload):
     """Dynamically updates and persists the polygon Region of Interest (ROI) across engines."""
-    if len(payload.points) < 3:
-        raise HTTPException(status_code=400, detail="ROI polygon must contain at least 3 vertices.")
+    validate_polygon(payload.points)
 
     loitering_engine.save_roi_percent(payload.points, persist=True)
-    behavior_engine.save_roi_percent(payload.points, persist=False)
+    with behavior_engine._infer_lock:
+        behavior_engine.save_roi_percent(payload.points, persist=False)
+        behavior_engine.reset_motion()
     return {
         "status": "success",
         "message": "ROI updated and saved to disk successfully",

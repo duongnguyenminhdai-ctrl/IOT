@@ -2,7 +2,11 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Camera, RefreshCw, Crosshair, Check, Undo2, AlertCircle } from 'lucide-react';
 import { computeContainedImageRect, mapClickToNormalizedROI } from '../utils/roiGeometry';
 
-export default function LiveFeed() {
+import BehaviorPanel from './BehaviorPanel';
+
+export default function LiveFeed({ status }) {
+  const [lockMode, setLockMode] = useState(false);
+  const poseMode = ['M1a', 'M1b'].includes(status?.engine_mode);
   const [streamKey, setStreamKey] = useState(Date.now());
   const [hasError, setHasError] = useState(false);
 
@@ -24,7 +28,12 @@ export default function LiveFeed() {
     }
     const rect = img.getBoundingClientRect();
     const box = computeContainedImageRect(img.naturalWidth, img.naturalHeight, rect.width, rect.height);
-    setRenderedBox(box);
+    const container = videoContainerRef.current.getBoundingClientRect();
+    setRenderedBox({
+      ...box,
+      offsetX: box.offsetX + rect.left - container.left,
+      offsetY: box.offsetY + rect.top - container.top,
+    });
   };
 
   useEffect(() => {
@@ -76,13 +85,13 @@ export default function LiveFeed() {
 
     try {
       setSavingROI(true);
-      const res = await fetch('/api/stream/roi', {
+      const res = await fetch(lockMode ? '/api/stream/lock_zone' : '/api/stream/roi', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ points: roiPoints }),
       });
       if (res.ok) {
-        setRoiMessage('Cập nhật vùng ROI thành công!');
+        setRoiMessage(lockMode ? 'Đã lưu vùng ổ khóa' : 'Đã lưu vùng cửa');
         setTimeout(() => {
           setIsCalibratingROI(false);
           setRoiPoints([]);
@@ -109,7 +118,7 @@ export default function LiveFeed() {
   return (
     <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl flex flex-col">
       {/* Header */}
-      <div className="bg-slate-800/80 px-4 py-3 border-b border-slate-700/60 flex items-center justify-between">
+      <div className="bg-slate-800/80 px-4 py-3 border-b border-slate-700/60 flex flex-wrap gap-2 items-center justify-between">
         <div className="flex items-center gap-2">
           <Camera className="w-5 h-5 text-indigo-400" />
           <h2 className="font-semibold text-slate-200">Camera Cửa Chính (YOLOv8 Edge AI)</h2>
@@ -121,9 +130,16 @@ export default function LiveFeed() {
         </div>
 
         <div className="flex items-center gap-2">
+          {!isCalibratingROI && poseMode && (
+            <button className="px-2.5 py-1 rounded-lg bg-amber-400/10 text-amber-300 text-xs hover:bg-amber-400/20"
+              onClick={() => { syncRenderedBox(); setLockMode(true); setIsCalibratingROI(true); setRoiPoints([]); }}>
+              Vẽ vùng ổ khóa
+            </button>
+          )}
           {!isCalibratingROI ? (
             <button
               onClick={() => {
+                setLockMode(false);
                 syncRenderedBox();
                 setIsCalibratingROI(true);
                 setRoiPoints([]);
@@ -234,7 +250,7 @@ export default function LiveFeed() {
 
         {isCalibratingROI && (
           <div className="absolute top-3 left-3 bg-indigo-950/90 border border-indigo-700/80 px-3 py-1.5 rounded-lg text-xs text-indigo-200 backdrop-blur-sm pointer-events-none shadow-lg">
-            Nhấp chuột các góc bên trong khung hình video để đặt vùng ROI ({roiPoints.length} điểm đã chọn)
+            Chọn 3–8 góc quanh {lockMode ? 'ổ khóa hoặc tay nắm' : 'vùng đứng trước cửa'} · {roiPoints.length} điểm
           </div>
         )}
 
@@ -246,10 +262,12 @@ export default function LiveFeed() {
         )}
       </div>
 
-      {/* Footer Info */}
+      {poseMode && (
+        <BehaviorPanel status={status} />
+      )}
       <div className="px-4 py-2 bg-slate-950 text-xs text-slate-400 border-t border-slate-800/80 flex justify-between items-center">
         <span>Vùng giám sát ROI: <b>Đa giác bảo vệ cửa</b> | Mô hình: <b>YOLOv8 + ByteTrack</b></span>
-        <span>Ngưỡng lảng vảng: <b>20s</b></span>
+        <span>Ngưỡng lảng vảng: <b>{status?.loitering_seconds ?? 20}s</b></span>
       </div>
     </div>
   );

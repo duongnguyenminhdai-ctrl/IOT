@@ -11,6 +11,10 @@ export function getEventCategory(type) {
 
 export function getEventMeta(type) {
   switch (type) {
+    case 'PACING':
+      return { category: 'LOITERING', badgeLabel: 'Đi qua lại', titleLabel: 'Đi qua lại trước cửa', badgeClass: 'is-loitering' };
+    case 'PROLONGED_DOOR_INTERACTION':
+      return { category: 'LOITERING', badgeLabel: 'Thao tác cửa', titleLabel: 'Thao tác kéo dài gần ổ khóa', badgeClass: 'is-loitering' };
     case 'LOITERING':
       return {
         category: 'LOITERING',

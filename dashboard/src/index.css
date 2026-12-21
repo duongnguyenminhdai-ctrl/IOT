@@ -1066,6 +1066,27 @@ button:focus-visible,
   height: 1.55rem;
 }
 
+.haven-behavior-panel {
+  position: absolute;
+  z-index: 11;
+  inset: 6rem 1.5rem auto auto;
+  width: min(42rem, calc(100% - 3rem));
+  max-height: calc(100% - 14rem);
+  overflow: auto;
+  border-radius: 1.4rem;
+  box-shadow: 0 8px 26px #0004;
+}
+
+.haven-behavior-panel .text-xs {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.haven-behavior-panel section {
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+
 .haven-camera-bottom {
   position: absolute;
   bottom: 1.5rem;
@@ -1081,6 +1102,7 @@ button:focus-visible,
 
 .haven-camera-bottom-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.65rem;
   pointer-events: auto;

@@ -28,11 +28,13 @@ async def lifespan(app: FastAPI):
     logger.info("Starting Telegram Notification Worker...")
     telegram_notifier.start()
 
-    if settings.IOT_SOURCE != "simulation":
+    if settings.IOT_SOURCE == "mqtt_hardware":
         logger.info("Starting MQTT Manager...")
         mqtt_manager.start()
-    else:
+    elif settings.IOT_SOURCE == "simulation":
         logger.warning("Running in isolated IOT_SOURCE=simulation mode (physical MQTT disabled).")
+    else:
+        logger.info("Running in camera-only mode (IOT_SOURCE=disabled, physical MQTT disabled).")
 
     logger.info("Starting Video Camera Grabber Thread...")
     camera_manager.start()
@@ -61,7 +63,7 @@ async def lifespan(app: FastAPI):
     logger.info("Stopping Video Camera Grabber...")
     camera_manager.stop()
 
-    if settings.IOT_SOURCE != "simulation":
+    if settings.IOT_SOURCE == "mqtt_hardware":
         logger.info("Stopping MQTT Manager...")
         mqtt_manager.stop()
 

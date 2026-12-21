@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Crosshair, Check, Undo2, RotateCcw, RefreshCw, Maximize2, Minimize2 } from 'lucide-react';
+import { Crosshair, Check, Undo2, RotateCcw, RefreshCw, Maximize2, Minimize2, KeyRound } from 'lucide-react';
+import BehaviorPanel from './BehaviorPanel';
 import { formatClock } from '../utils/dialMath';
 
 const DEFAULT_ROI_FALLBACK = [
@@ -10,6 +11,7 @@ const DEFAULT_ROI_FALLBACK = [
 ];
 
 export default function CameraCard({
+  status,
   streamKey,
   onRefreshStream,
   alarmActive,
@@ -31,6 +33,10 @@ export default function CameraCard({
   const [roiPoints, setRoiPoints] = useState([]);
   const [defaultRoi, setDefaultRoi] = useState(DEFAULT_ROI_FALLBACK);
   const [savingROI, setSavingROI] = useState(false);
+  const [lockMode, setLockMode] = useState(false);
+  const [showAI, setShowAI] = useState(false);
+  const poseMode = ['M1a', 'M1b'].includes(engineMode);
+  const endpoint = lockMode ? '/api/stream/lock_zone' : '/api/stream/roi';
   const [videoAspect, setVideoAspect] = useState(16 / 9);
   const videoBoxRef = useRef(null);
   const imgRef = useRef(null);
@@ -54,10 +60,13 @@ export default function CameraCard({
     }
   };
 
-  const handleStartROI = async (e) => {
+  const handleStartROI = async (e, lock = false) => {
     e.stopPropagation();
+    setLockMode(lock);
+    setShowAI(false);
     setRoiPoints([]);
     onChangeCalibratingROI(true);
+    if (lock) return;
     try {
       const res = await fetch('/api/stream/roi');
       if (res.ok) {
@@ -86,13 +95,13 @@ export default function CameraCard({
     e.stopPropagation();
     try {
       setSavingROI(true);
-      const res = await fetch('/api/stream/roi', {
+      const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ points: defaultRoi }),
+        body: JSON.stringify({ points: lockMode ? [] : defaultRoi }),
       });
       if (res.ok) {
-        onNotify?.('Đã khôi phục vùng giám sát ROI mặc định.', 'success');
+        onNotify?.(lockMode ? 'Đã xóa vùng ổ khóa.' : 'Đã khôi phục vùng giám sát ROI mặc định.', 'success');
         onChangeCalibratingROI(false);
         setRoiPoints([]);
       } else {
@@ -129,13 +138,13 @@ export default function CameraCard({
     }
     try {
       setSavingROI(true);
-      const res = await fetch('/api/stream/roi', {
+      const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ points: roiPoints }),
       });
       if (res.ok) {
-        onNotify?.('Đã cập nhật vùng giám sát ROI thành công.', 'success');
+        onNotify?.(lockMode ? 'Đã lưu vùng ổ khóa.' : 'Đã cập nhật vùng giám sát ROI thành công.', 'success');
         onChangeCalibratingROI(false);
         setRoiPoints([]);
         // Do NOT call onRefreshStream() here — backend renders new ROI on the live MJPEG feed immediately
@@ -255,7 +264,7 @@ export default function CameraCard({
       <div className="haven-camera-top">
         <span className={`haven-live-chip ${alarmActive ? 'is-alarm' : ''}`}>
           <span className="haven-live-dot" aria-hidden="true" />
-          <span>{alarmActive ? 'Báo động' : 'Live'}</span>
+          <span>{alarmActive ? 'Báo động' : status.preview_only ? 'Chạy thử' : 'Live'}</span>
         </span>
 
         <div className="haven-camera-top-actions">
@@ -274,7 +283,7 @@ export default function CameraCard({
               {engineMode}
             </span>
           )}
-          <span className="haven-rec-clock tabular-nums">REC · {clock}</span>
+          <span className="haven-rec-clock tabular-nums">{clock}</span>
         </div>
       </div>
 
@@ -282,18 +291,32 @@ export default function CameraCard({
         <div className="haven-roi-banner">
           {hasError
             ? 'Không có hình camera — bấm "Thử kết nối lại" hoặc "Mặc định"'
-            : `Nhấp trực tiếp lên video chọn 3–8 đỉnh bao quanh vùng cửa (${roiPoints.length} điểm)`}
+            : `Chọn 3–8 đỉnh bao quanh ${lockMode ? 'ổ khóa hoặc tay nắm' : 'vùng cửa'} (${roiPoints.length} điểm)`}
         </div>
       )}
 
-      {/* Bottom overlay */}
+      {poseMode && showAI && !isCalibratingROI && (
+        <div className="haven-behavior-panel" id="behavior-panel">
+          <BehaviorPanel status={status} />
+        </div>
+      )}
       <div className="haven-camera-bottom">
         <div className="haven-camera-titles">
           <span className="haven-camera-title">Cửa chính</span>
-          <span className="haven-camera-sub">YOLOv8n + ByteTrack · Vùng ROI</span>
+          <span className="haven-camera-sub">{status.ai_fps?.toFixed(1)} FPS · {status.active_alert_level ?? engineMode}</span>
         </div>
 
         <div className="haven-camera-bottom-actions">
+          {poseMode && !isCalibratingROI && <>
+            <button type="button" className="haven-cam-chip-btn" aria-expanded={showAI}
+              aria-controls="behavior-panel" onClick={() => setShowAI(!showAI)}>
+              {showAI ? 'Ẩn AI' : 'Hành vi AI'}
+            </button>
+            <button type="button" className="haven-cam-icon-btn" title="Vẽ vùng ổ khóa"
+              aria-label="Vẽ vùng ổ khóa" onClick={e => handleStartROI(e, true)}>
+              <KeyRound />
+            </button>
+          </>}
           {!isCalibratingROI ? (
             <button
               type="button"
@@ -330,10 +353,10 @@ export default function CameraCard({
                 onClick={handleResetDefaultROI}
                 disabled={savingROI}
                 className="haven-cam-chip-btn"
-                title="Khôi phục đa giác ROI mặc định"
+                title={lockMode ? 'Xóa vùng ổ khóa' : 'Khôi phục đa giác ROI mặc định'}
               >
                 <RotateCcw />
-                <span>Mặc định</span>
+                <span>{lockMode ? 'Xóa vùng' : 'Mặc định'}</span>
               </button>
               <button
                 type="button"
