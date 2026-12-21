@@ -11,11 +11,23 @@ class VideoCamera:
     def __init__(self, camera_index=None):
         self.camera_index = camera_index if camera_index is not None else settings.CAMERA_INDEX
         self.cap = None
-        self.frame = None
+        self.frame = self._make_status_frame(f"Initializing Camera #{self.camera_index}...")
         self.is_running = False
         self.lock = threading.Lock()
         self.thread = None
-        self._init_camera()
+
+    def _make_status_frame(self, text: str, color=(0, 200, 255)):
+        dummy = np.zeros((settings.FRAME_HEIGHT, settings.FRAME_WIDTH, 3), dtype=np.uint8)
+        cv2.putText(
+            dummy,
+            text,
+            (settings.FRAME_WIDTH // 5, settings.FRAME_HEIGHT // 2),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            1.0,
+            color,
+            2
+        )
+        return dummy
 
     def _init_camera(self):
         try:
@@ -45,6 +57,8 @@ class VideoCamera:
         logger.info("Camera capture thread started.")
 
     def _capture_loop(self):
+        # Initialize camera inside worker thread so FastAPI startup is never blocked
+        self._init_camera()
         while self.is_running:
             if self.cap and self.cap.isOpened():
                 ret, frame = self.cap.read()
@@ -54,16 +68,9 @@ class VideoCamera:
                 else:
                     time.sleep(0.02)
             else:
-                # Generate synthetic test pattern if camera is absent
-                dummy = np.zeros((settings.FRAME_HEIGHT, settings.FRAME_WIDTH, 3), dtype=np.uint8)
-                cv2.putText(
-                    dummy,
+                dummy = self._make_status_frame(
                     f"USB Camera #{self.camera_index} Disconnected",
-                    (settings.FRAME_WIDTH // 4, settings.FRAME_HEIGHT // 2),
-                    cv2.FONT_HERSHEY_SIMPLEX,
-                    1.0,
-                    (0, 0, 255),
-                    2
+                    color=(0, 0, 255)
                 )
                 with self.lock:
                     self.frame = dummy

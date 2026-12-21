@@ -29,11 +29,14 @@ class LoiteringEngine:
         # Tracking dictionaries: track_id -> TrackedPerson
         self.tracked_persons: Dict[int, TrackedPerson] = {}
         
-        # Region of Interest (ROI) polygon in pixel coordinates
+        # Region of Interest (ROI) polygon in pixel coordinates + normalized percentages
+        self.roi_points_pct: List[Tuple[float, float]] = [
+            (float(pt[0]), float(pt[1])) for pt in settings.DEFAULT_ROI_PERCENT
+        ]
         self.roi_polygon: Optional[np.ndarray] = None
         self.frame_width = settings.FRAME_WIDTH
         self.frame_height = settings.FRAME_HEIGHT
-        self.update_roi_from_percent(settings.DEFAULT_ROI_PERCENT)
+        self.update_roi_from_percent(self.roi_points_pct)
         
         # Cooldown management
         self.last_alarm_time: float = 0.0
@@ -41,10 +44,14 @@ class LoiteringEngine:
         self.loitering_threshold: float = settings.LOITERING_THRESHOLD_SECONDS
 
     def update_roi_from_percent(self, points_pct: List[Tuple[float, float]]):
-        """Converts normalized (0.0 to 1.0) points into integer pixel polygon."""
+        """Converts normalized (0.0 to 1.0) points into integer pixel polygon and persists them."""
+        self.roi_points_pct = [
+            (max(0.0, min(1.0, float(pt[0]))), max(0.0, min(1.0, float(pt[1]))))
+            for pt in points_pct
+        ]
         pixel_points = [
             [int(pt[0] * self.frame_width), int(pt[1] * self.frame_height)]
-            for pt in points_pct
+            for pt in self.roi_points_pct
         ]
         self.roi_polygon = np.array(pixel_points, dtype=np.int32)
         logger.info(f"ROI Polygon updated: {pixel_points}")
@@ -71,9 +78,9 @@ class LoiteringEngine:
 
         h, w, _ = frame.shape
         if (w != self.frame_width or h != self.frame_height) and self.roi_polygon is not None:
-            # Dynamically recalculate if resolution changed
+            # Dynamically recalculate using persisted custom ROI percentages
             self.frame_width, self.frame_height = w, h
-            self.update_roi_from_percent(settings.DEFAULT_ROI_PERCENT)
+            self.update_roi_from_percent(self.roi_points_pct)
 
         now = time.time()
         detections = []

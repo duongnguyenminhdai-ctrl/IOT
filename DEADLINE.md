@@ -148,3 +148,4 @@ gantt
 > 💡 **Mẹo làm việc nhóm hiệu quả:**
 > - Cả nhóm nên họp ngắn 15 phút vào **Chủ Nhật hàng tuần** để rà soát các checkbox trong file này.
 > - Bất kỳ khi nào gặp bug không tự giải quyết được trong 2 tiếng, hãy tag các bạn còn lại để cùng tháo gỡ, không giấu lỗi để trễ tiến độ tuần.
+

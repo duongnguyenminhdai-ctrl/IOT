@@ -1,21 +1,35 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel
 from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import DeviceState
 from app.mqtt_client import mqtt_manager
+from app.services.loitering_engine import loitering_engine
 
 router = APIRouter(prefix="/api/system", tags=["System"])
 
+class ThresholdPayload(BaseModel):
+    seconds: float
+
 @router.get("/status")
 def get_system_status():
-    """Returns real-time states of sensors and actuators."""
+    """Returns real-time states of sensors, actuators, and AI threshold."""
     return {
         "is_armed": mqtt_manager.is_armed,
         "alarm_active": mqtt_manager.alarm_active,
         "door_state": mqtt_manager.door_status,
         "pir_state": mqtt_manager.pir_status,
-        "mqtt_connected": mqtt_manager.is_connected
+        "mqtt_connected": mqtt_manager.is_connected,
+        "loitering_threshold": loitering_engine.loitering_threshold
     }
+
+@router.post("/threshold")
+def set_loitering_threshold(payload: ThresholdPayload):
+    """Updates live YOLOv8 loitering dwell-time threshold in seconds (5s - 60s)."""
+    if payload.seconds < 5 or payload.seconds > 60:
+        raise HTTPException(status_code=400, detail="Ngưỡng lảng vảng phải nằm trong khoảng 5 đến 60 giây.")
+    loitering_engine.loitering_threshold = float(payload.seconds)
+    return {"status": "success", "loitering_threshold": loitering_engine.loitering_threshold}
 
 @router.post("/arm")
 def arm_system():

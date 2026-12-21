@@ -6,6 +6,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from typing import List, Tuple
 
+from app.config import settings
 from app.services.camera_stream import camera_manager
 from app.services.loitering_engine import loitering_engine
 
@@ -46,6 +47,14 @@ def video_feed():
         media_type="multipart/x-mixed-replace; boundary=frame"
     )
 
+@router.get("/roi")
+def get_roi():
+    """Returns current normalized ROI polygon points and default preset."""
+    return {
+        "points": loitering_engine.roi_points_pct,
+        "default_points": settings.DEFAULT_ROI_PERCENT,
+    }
+
 @router.post("/roi")
 def set_roi(payload: ROIPointsPayload):
     """Dynamically updates the polygon Region of Interest (ROI)."""
@@ -53,5 +62,5 @@ def set_roi(payload: ROIPointsPayload):
         raise HTTPException(status_code=400, detail="ROI polygon must contain at least 3 vertices.")
     
     loitering_engine.update_roi_from_percent(payload.points)
-    return {"status": "success", "message": "ROI updated successfully", "points": payload.points}
+    return {"status": "success", "message": "ROI updated successfully", "points": loitering_engine.roi_points_pct}
 
