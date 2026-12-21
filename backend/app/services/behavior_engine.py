@@ -3,6 +3,7 @@ import logging
 import os
 import threading
 import time
+from collections import deque
 from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -20,6 +21,9 @@ from app.config import settings
 from app.database import SessionLocal
 from app.models import Incident
 from app.mqtt_client import mqtt_manager
+from app.services.door_preview import DoorPreview, Motion
+from app.services.preview_history import PreviewHistory
+from app.services.track_stability import CameraMotion, TrackLinks, foot_point, has_ground_reference
 from app.services.camera_health import CameraHealthMonitor
 from app.services.event_manager import EventStateMachine, compute_m1_heuristic_risk
 from app.telegram_notifier import telegram_notifier
@@ -53,7 +57,11 @@ class BehaviorAnalysisEngine:
         self.pose_model: Optional[YOLO] = None
         self.posture_service: Optional[PostureClassifierService] = None
         self.geom_extractor = PoseGeometryExtractor(conf_threshold=settings.YOLO_CONF_THRESHOLD)
-        self.temporal_memory = TemporalMemoryManager(sampling_hz=4)
+        # Match once across the whole frame instead of re-linking by proximity per person.
+        self.temporal_memory = TemporalMemoryManager(sampling_hz=4, relink_max_gap_sec=0)
+        self.links = TrackLinks()
+        self.camera_motion = CameraMotion()
+        self.moving = False
         self.camera_health = CameraHealthMonitor()
         self.fsm = EventStateMachine(cooldown_sec=settings.ALARM_COOLDOWN_SECONDS)
 
@@ -65,8 +73,20 @@ class BehaviorAnalysisEngine:
         self.camera_health_status: str = "CAMERA_NORMAL"
         self.current_risk_score: float = 0.0
         self.current_fps: float = 0.0
+        self.completed = deque(maxlen=45)
         self.last_inference_ms: float = 0.0
 
+        self.preview = None
+        self.preview_history = PreviewHistory()
+        self.people = []
+        self.motions = {}
+        self.lock_path = Path(self.roi_config_path or "roi.json").with_suffix(".lock.json")
+        self.lock_points = []
+        if self.lock_path.is_file():
+            try:
+                self.lock_points = json.loads(self.lock_path.read_text())["points"]
+            except (ValueError, KeyError, OSError):
+                logger.warning("Lock zone unavailable")
         self._last_processed_frame_id: int = -1
         self._last_camera_session_id: int = -1
         self._infer_lock = threading.Lock()
@@ -118,6 +138,21 @@ class BehaviorAnalysisEngine:
         ]
         self.roi_polygon = np.array(pixel_points, dtype=np.int32)
 
+    def reset_motion(self):
+        self.temporal_memory.reset_all()
+        self.links.recent.clear()
+        self.people = []
+        self.motions.clear()
+        if self.preview:
+            self.preview.memory.reset_all()
+
+    def set_lock_zone(self, points):
+        with self._infer_lock:
+            self.lock_path.parent.mkdir(parents=True, exist_ok=True)
+            self.lock_path.write_text(json.dumps({"points": points}))
+            self.lock_points = points
+            self.reset_motion()
+
     def initialize_models(self, m0_detector_ok: bool = True) -> str:
         """Lazily loads YOLOv8n-Pose and verified PostureMLP; resolves safe effective engine mode."""
         models_dir = Path(settings.MODELS_DIR)
@@ -168,6 +203,11 @@ class BehaviorAnalysisEngine:
         self.fallback_reason = reason
         if eff_mode in ("M1a", "M0", "UNAVAILABLE"):
             self.model_a_active = False
+        if settings.CHARADES_PREVIEW and eff_mode == "M1b" and self.preview is None:
+            try:
+                self.preview = DoorPreview()
+            except Exception:
+                logger.exception("Charades preview unavailable, keeping M1b rules")
         return self.effective_mode
 
     def start_background_loop(self, camera_mgr):
@@ -204,6 +244,10 @@ class BehaviorAnalysisEngine:
             "active_alert_level": self.fsm.state,
             "current_risk_score": round(self.current_risk_score, 2),
             "fallback_reason": self.fallback_reason,
+            "people": self.people,
+            "camera_moving": self.moving,
+            "tcn_preview": self.preview is not None and self.effective_mode == "M1b",
+            "lock_zone": self.lock_points,
             "active_tracks": len(self.temporal_memory.active_tracks),
             "roi_points": [list(p) for p in self.current_roi_percent],
         }
@@ -230,10 +274,14 @@ class BehaviorAnalysisEngine:
 
     def reset_session_state(self):
         """Resets temporal buffers, camera EMA, tracker state, and FSM alerts on camera session reconnect."""
-        self.temporal_memory.reset_all()
+        self.reset_motion()
+        self.camera_motion = CameraMotion()
+        self.moving = False
         self.camera_health.reset()
         self.fsm.resolve_all()
         self.current_risk_score = 0.0
+        self.completed.clear()
+        self.current_fps = 0.0
         if self.pose_model is not None and getattr(self.pose_model, "predictor", None) is not None:
             self.pose_model.predictor = None
 
@@ -251,15 +299,16 @@ class BehaviorAnalysisEngine:
                 self.reset_session_state()
             self._last_camera_session_id = camera_session_id
 
-            t_start = time.perf_counter()
             h, w = frame.shape[:2]
             if (w != self.frame_width or h != self.frame_height) and self.roi_polygon is not None:
                 self.frame_width, self.frame_height = w, h
                 self.update_roi_from_percent(self.current_roi_percent)
 
             if not is_connected or self.effective_mode == "UNAVAILABLE":
-                self.temporal_memory.reset_all()
+                self.reset_motion()
                 self.current_risk_score = 0.0
+                self.current_fps = 0.0
+                self.completed.clear()
                 health = self.camera_health.evaluate(frame, frame_id, capture_mono_ts, now_mono_ts, False)
                 self.camera_health_status = health.status
                 return frame
@@ -278,6 +327,8 @@ class BehaviorAnalysisEngine:
 
             active_ids = set()
             detections = []
+            scene = np.array([[0, 0], [w, 0], [w, h], [0, h]], np.int32)
+            lock = (np.asarray(self.lock_points) * [w, h]).astype(np.int32) if self.lock_points else None
             max_area_ratio = 0.0
             frame_area = max(1.0, float(w * h))
             top_risk = 0.0
@@ -285,17 +336,21 @@ class BehaviorAnalysisEngine:
             top_tid: Optional[int] = None
             top_bbox: Optional[Tuple[int, int, int, int]] = None
 
-            if results and len(results) > 0 and results[0].boxes is not None:
-                boxes = results[0].boxes
+            boxes = results[0].boxes if results and results[0].boxes is not None else []
+            tracked = [(idx, int(box.id[0].item()), tuple(map(int, box.xyxy[0].cpu().numpy())),
+                        float(box.conf[0].item())) for idx, box in enumerate(boxes) if box.id is not None]
+            bounds = {key: rect for _, key, rect, _ in tracked}
+            self.moving = self.camera_motion.update(frame, bounds.values(), capture_mono_ts)
+            if self.moving:
+                self.reset_motion()
+            elif tracked:
+                links = self.links.match(bounds, capture_mono_ts)
                 kpts_batch = results[0].keypoints.data.cpu().numpy() if results[0].keypoints is not None else None
 
-                for idx, box in enumerate(boxes):
-                    if box.id is None:
-                        continue
-                    tid = int(box.id[0].item())
+                for idx, raw_id, rect, conf in tracked:
+                    tid = links[raw_id]
                     active_ids.add(tid)
-                    x1, y1, x2, y2 = map(int, box.xyxy[0].cpu().numpy())
-                    conf = float(box.conf[0].item())
+                    x1, y1, x2, y2 = rect
                     area_ratio = max(0.0, (x2 - x1) * (y2 - y1)) / frame_area
                     max_area_ratio = max(max_area_ratio, area_ratio)
 
@@ -310,29 +365,48 @@ class BehaviorAnalysisEngine:
                         probs7 = np.zeros(7, dtype=np.float32)
                         posture_label = geom.scale_mode
 
-                    anchor = ((x1 + x2) * 0.5, float(y2))
-                    snap = self.temporal_memory.update_track(
+                    anchor = foot_point(rect, kp)
+                    located = has_ground_reference(rect, kp, w, h)
+                    inputs = dict(
                         track_id=tid,
-                        ts_sec=capture_mono_ts,
                         anchor_xy=anchor,
                         bbox_xyxy=[x1, y1, x2, y2],
                         bbox_conf=conf,
                         kpts=kp,
                         geom=geom,
                         posture_probs_7=probs7,
-                        roi_polygon=self.roi_polygon,
                     )
+                    snap = self.temporal_memory.update_track(ts_sec=capture_mono_ts, **inputs,
+                        roi_polygon=self.roi_polygon, interaction_polygon=lock, anchor_valid=located)
+                    motion = self.motions.setdefault(tid, Motion())
+                    turns, touch = motion.update(capture_mono_ts, np.array(anchor) / [w, h],
+                                                 located and snap.inside_roi, lock is not None and snap.in_interaction_zone)
+                    posture_label = motion.posture(capture_mono_ts, probs7, posture_label)
+                    prediction = None
+                    if self.preview and self.effective_mode == "M1b":
+                        try:
+                            # Charades was trained using the bottom center of the bounding box.
+                            inputs["anchor_xy"] = ((x1 + x2) * .5, float(y2))
+                            candidate = self.preview.sample(motion, capture_mono_ts, scene, **inputs)
+                            prediction = motion.supported(candidate, touch, located and snap.inside_roi and probs7.sum() > .99)
+                        except Exception:
+                            logger.exception("Disabling experimental preview")
+                            self.preview = None
 
                     risk, beh_label = compute_m1_heuristic_risk(
                         inside_roi=snap.inside_roi,
-                        in_interaction_zone=snap.in_interaction_zone,
+                        in_interaction_zone=lock is not None and snap.in_interaction_zone,
                         continuous_dwell_sec=snap.continuous_dwell_sec,
                         cumulative_dwell_60s_sec=snap.cumulative_dwell_60s_sec,
-                        reentry_count_60s=snap.reentry_count_60s,
-                        bent_in_zone_sec=snap.bent_in_zone_sec,
+                        # Keep the history for display, but do not latch pacing for a whole minute.
+                        reentry_count_60s=snap.reentry_count_60s if snap.continuous_dwell_sec <= 4 else 0,
+                        bent_in_zone_sec=touch,
+                        direction_changes=turns if turns and capture_mono_ts - motion.turns[-1] <= 4 else 0,
                         pose_quality=geom.pose_quality,
                         loitering_threshold_sec=settings.LOITERING_THRESHOLD_SECONDS,
                     )
+                    if not located:
+                        risk, beh_label = 0., "UNCONFIRMED"
                     if risk >= top_risk:
                         top_risk = risk
                         top_behavior = beh_label
@@ -341,6 +415,9 @@ class BehaviorAnalysisEngine:
 
                     detections.append({
                         "id": tid,
+                        "turns": turns,
+                        "wrist_seconds": round(touch, 2),
+                        "tcn": prediction,
                         "bbox": (x1, y1, x2, y2),
                         "anchor": (int(anchor[0]), int(anchor[1])),
                         "kpts": kp,
@@ -348,10 +425,17 @@ class BehaviorAnalysisEngine:
                         "behavior": beh_label,
                         "risk": risk,
                         "dwell": snap.continuous_dwell_sec,
-                        "inside": snap.inside_roi,
+                        "inside": located and snap.inside_roi,
                     })
 
             self.temporal_memory.cleanup_inactive_tracks(active_ids, capture_mono_ts)
+            self.people = [{k: d[k] for k in ("id", "posture", "behavior", "risk", "dwell", "turns", "wrist_seconds", "tcn")}
+                           for d in sorted(detections, key=lambda d: -d["risk"])]
+            if settings.CAMERA_PREVIEW_ONLY:
+                self.preview_history.observe(self.people)
+            self.motions = {k: v for k, v in self.motions.items() if capture_mono_ts - v.last <= .5}
+            if self.preview:
+                self.preview.memory.cleanup_inactive_tracks(active_ids, capture_mono_ts)
             health = self.camera_health.evaluate(
                 frame, frame_id, capture_mono_ts, now_mono_ts, is_connected=True, max_person_area_ratio=max_area_ratio
             )
@@ -365,12 +449,11 @@ class BehaviorAnalysisEngine:
                 behavior_label=top_behavior,
                 track_id=top_tid,
             )
-            if decision.should_notify:
+            if decision.should_notify and not settings.CAMERA_PREVIEW_ONLY:
                 self._dispatch_decision(frame, decision, top_tid, top_bbox)
 
-            elapsed = max(1e-4, time.perf_counter() - t_start)
-            inst_fps = 1.0 / elapsed
-            self.current_fps = inst_fps if self.current_fps <= 0.0 else (0.85 * self.current_fps + 0.15 * inst_fps)
+            self.completed.append(time.perf_counter())
+            self.current_fps = (len(self.completed) - 1) / max(.001, self.completed[-1] - self.completed[0])
 
             return self._render_hud(frame, detections, decision)
 
@@ -440,7 +523,11 @@ class BehaviorAnalysisEngine:
         # STRICT ISOLATION: Simulation events NEVER publish to real physical MQTT or real Telegram!
         if not is_sim:
             if decision.should_sound_siren:
-                mqtt_manager.publish_alarm("ON")
+                if settings.IOT_SOURCE == "mqtt_hardware":
+                    mqtt_manager.publish_alarm("ON")
+                else:
+                    mqtt_manager.alarm_active = True
+                    mqtt_manager._update_db_state()
             alert_msg = (
                 f"🚨 <b>[{decision.alert_level}] CẢNH BÁO HÀNH VI CỬA NHÀ</b>\n"
                 f"• <b>Sự kiện:</b> {decision.event_type}\n"
@@ -459,6 +546,9 @@ class BehaviorAnalysisEngine:
             cv2.fillPoly(mask, [self.roi_polygon], col)
             cv2.addWeighted(mask, 0.14, vis, 0.86, 0, vis)
 
+        if self.lock_points:
+            zone = (np.asarray(self.lock_points) * [vis.shape[1], vis.shape[0]]).astype(np.int32)
+            cv2.polylines(vis, [zone], True, (0, 190, 255), 2)
         for d in detections:
             x1, y1, x2, y2 = d["bbox"]
             risk = d["risk"]

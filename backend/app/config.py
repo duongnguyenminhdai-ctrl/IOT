@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     # M0: Baseline Box+Dwell | M1 / M1a / M1b: Pose + PostureMLP + Rules | M3-Core / M3-Full / M4 / M5: Nhóm B
     ENGINE_MODE: str = "M0"
     M1_USE_POSTURE_MLP: bool = True
+    CHARADES_PREVIEW: bool = False
+    CAMERA_PREVIEW_ONLY: bool = False
     ENABLE_AUTOENCODER: bool = False
 
     # Isolated Software IoT Simulation (strictly disabled by default)

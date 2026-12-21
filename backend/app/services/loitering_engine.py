@@ -467,11 +467,14 @@ class LoiteringEngine:
         alarm_col = (0, 0, 255) if mqtt_manager.alarm_active else (180, 180, 180)
         cv2.putText(overlay, alarm_str, (215, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.58, alarm_col, 2)
 
-        door_col = (0, 0, 255) if mqtt_manager.door_status == "OPEN" else (0, 255, 0)
-        cv2.putText(overlay, f"DOOR: {mqtt_manager.door_status}", (405, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.58, door_col, 2)
+        if settings.IOT_SOURCE == "disabled":
+            cv2.putText(overlay, "MODE: M0 (CAM-ONLY)", (405, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.58, (255, 220, 100), 2)
+        else:
+            door_col = (0, 0, 255) if mqtt_manager.door_status == "OPEN" else (0, 255, 0)
+            cv2.putText(overlay, f"DOOR: {mqtt_manager.door_status}", (405, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.58, door_col, 2)
 
-        pir_col = (0, 165, 255) if mqtt_manager.pir_status == "MOTION" else (180, 180, 180)
-        cv2.putText(overlay, f"PIR: {mqtt_manager.pir_status}", (575, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.58, pir_col, 2)
+            pir_col = (0, 165, 255) if mqtt_manager.pir_status == "MOTION" else (180, 180, 180)
+            cv2.putText(overlay, f"PIR: {mqtt_manager.pir_status}", (575, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.58, pir_col, 2)
 
         dev_short = "GPU" if self.device.startswith("cuda") else "CPU"
         fps_str = f"FPS: {self.current_fps:.1f} ({dev_short})"

@@ -252,17 +252,19 @@ class MQTTManager:
 
     def publish_alarm(self, state: str):
         payload = json.dumps({"alarm": state.upper()})
-        self.client.publish(settings.TOPIC_ACTUATOR_ALARM, payload, qos=1)
+        if settings.IOT_SOURCE == "mqtt_hardware":
+            self.client.publish(settings.TOPIC_ACTUATOR_ALARM, payload, qos=1)
         self.alarm_active = state.upper() == "ON"
         self._update_db_state()
-        logger.info(f"Published alarm state: {payload}")
+        logger.info(f"Updated alarm state: {payload}")
 
     def publish_mode(self, armed: bool):
         mode_str = "ARMED" if armed else "DISARMED"
-        self.client.publish(settings.TOPIC_SYSTEM_MODE, mode_str, qos=1, retain=True)
+        if settings.IOT_SOURCE == "mqtt_hardware":
+            self.client.publish(settings.TOPIC_SYSTEM_MODE, mode_str, qos=1, retain=True)
         self.is_armed = armed
         self._update_db_state()
-        logger.info(f"Published system mode: {mode_str}")
+        logger.info(f"Updated system mode: {mode_str}")
 
     def start(self):
         try:

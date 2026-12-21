@@ -23,20 +23,19 @@ def compute_m1_heuristic_risk(
     bent_in_zone_sec: float,
     pose_quality: float,
     loitering_threshold_sec: float = 20.0,
+    direction_changes: int = 0,
 ) -> Tuple[float, str]:
     """
     Deterministic Rule-based Risk Score for M1a / M1b (score_source = 'heuristic_rules').
     Never maps single-frame BENDING/SQUATTING probability directly to high risk;
     requires spatial ROI context and temporal persistence.
     """
-    if not inside_roi and reentry_count_60s == 0 and cumulative_dwell_60s_sec < 3.0:
+    if not inside_roi:
         return 10.0, "NORMAL_PASSING"
 
     # 1. Continuous dwell risk component
     thresh = max(5.0, float(loitering_threshold_sec))
-    if not inside_roi:
-        r_dwell = 15.0
-    elif continuous_dwell_sec < 5.0:
+    if continuous_dwell_sec < 5.0:
         r_dwell = 15.0 + 2.0 * continuous_dwell_sec  # <= 25
     elif continuous_dwell_sec < 0.75 * thresh:
         span = max(1.0, 0.75 * thresh - 5.0)
@@ -57,9 +56,12 @@ def compute_m1_heuristic_risk(
     else:
         r_pacing = 10.0
 
+    if inside_roi and direction_changes >= 3:
+        r_pacing = max(66.0, r_pacing)
+
     # 3. Prolonged close-door interaction component (shipper < 2.5s strictly capped <= 35!)
     if inside_roi and (in_interaction_zone or bent_in_zone_sec > 0.0):
-        if bent_in_zone_sec < 2.5:
+        if bent_in_zone_sec < 3.5:
             r_interact = min(35.0, 15.0 + 8.0 * bent_in_zone_sec)
         elif bent_in_zone_sec < 4.5:
             r_interact = 65.0 + 6.0 * (bent_in_zone_sec - 2.5)  # 65 -> 77
@@ -73,11 +75,11 @@ def compute_m1_heuristic_risk(
     if inside_roi and pose_quality < 0.25 and continuous_dwell_sec >= 3.0:
         best_score = max(best_score, 48.0)
 
-    if r_interact >= r_pacing and r_interact >= r_dwell and bent_in_zone_sec >= 2.5:
+    if r_interact >= r_pacing and r_interact >= r_dwell and bent_in_zone_sec >= 3.5:
         label = "PROLONGED_DOOR_INTERACTION"
-    elif r_pacing >= r_dwell and reentry_count_60s >= 2:
+    elif inside_roi and (direction_changes >= 3 or (reentry_count_60s >= 2 and cumulative_dwell_60s_sec >= 10)):
         label = "PACING"
-    elif inside_roi and continuous_dwell_sec >= 0.75 * thresh:
+    elif inside_roi and continuous_dwell_sec >= thresh:
         label = "LOITERING"
     elif inside_roi:
         label = "BRIEF_VISIT"

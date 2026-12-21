@@ -68,6 +68,14 @@ def get_system_status():
         "model_b2_active": False if (m0 or eff_mode == "UNAVAILABLE") else vision.get("model_b2_active", False),
         "iot_source": settings.IOT_SOURCE,
         "is_simulated": is_sim,
+        "people": vision.get("people", []),
+        "camera_moving": vision.get("camera_moving", False),
+        "preview_only": settings.CAMERA_PREVIEW_ONLY,
+        "preview_history": behavior_engine.preview_history.snapshot() if settings.CAMERA_PREVIEW_ONLY else [],
+        "tcn_preview": vision.get("tcn_preview", False),
+        "lock_zone": vision.get("lock_zone", []),
+        "loitering_seconds": settings.LOITERING_THRESHOLD_SECONDS,
+        "camera_frame_id": behavior_engine._last_processed_frame_id if not m0 else None,
         "camera_health": vision.get("camera_health", "CAMERA_NORMAL"),
         "active_alert_level": alert_lvl,
         "current_risk_score": vision.get("current_risk_score", 0.0),
@@ -91,32 +99,35 @@ def get_system_metrics():
 
 @router.post("/arm")
 def arm_system():
-    if settings.IOT_SOURCE == "simulation":
-        mqtt_manager.is_armed = True
-    else:
+    if settings.IOT_SOURCE == "mqtt_hardware":
         mqtt_manager.publish_mode(armed=True)
+    else:
+        mqtt_manager.is_armed = True
+        mqtt_manager._update_db_state()
     return {"status": "success", "mode": "ARMED"}
 
 
 @router.post("/disarm")
 def disarm_system():
     behavior_engine.fsm.resolve_all()
-    if settings.IOT_SOURCE == "simulation":
-        mqtt_manager.is_armed = False
-        mqtt_manager.alarm_active = False
-    else:
+    if settings.IOT_SOURCE == "mqtt_hardware":
         mqtt_manager.publish_mode(armed=False)
         mqtt_manager.publish_alarm("OFF")
+    else:
+        mqtt_manager.is_armed = False
+        mqtt_manager.alarm_active = False
+        mqtt_manager._update_db_state()
     return {"status": "success", "mode": "DISARMED"}
 
 
 @router.post("/mute-alarm")
 def mute_alarm():
     behavior_engine.fsm.acknowledge_or_mute(time.monotonic())
-    if settings.IOT_SOURCE == "simulation":
-        mqtt_manager.alarm_active = False
-    else:
+    if settings.IOT_SOURCE == "mqtt_hardware":
         mqtt_manager.publish_alarm("OFF")
+    else:
+        mqtt_manager.alarm_active = False
+        mqtt_manager._update_db_state()
     return {"status": "success", "alarm": "OFF"}
 
 
