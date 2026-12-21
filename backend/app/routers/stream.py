@@ -7,6 +7,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from typing import List, Tuple
 
+from app.config import settings
 from app.routers.system import get_active_engine, is_m0_active
 from app.services.behavior_engine import behavior_engine
 from app.services.camera_stream import camera_manager
@@ -81,6 +82,7 @@ def get_roi():
     return {
         "points": [list(p) for p in eng.current_roi_percent],
         "pixel_points": pixel_pts,
+        "default_points": [list(p) for p in settings.DEFAULT_ROI_PERCENT],
     }
 
 

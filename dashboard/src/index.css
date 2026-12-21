@@ -2,10 +2,3118 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  background-color: #0b0f19;
-  color: #f1f5f9;
+:root {
+  --grad: linear-gradient(135deg, #e3fbb0 0%, #8ef0d6 45%, #3cc4b4 100%);
+  --grad-alert: linear-gradient(135deg, #ffd1c7 0%, #fb7185 52%, #e11d48 100%);
+  --m2: #7ee8d0;
+  --m3: #3cc4b4;
+  --alert: #fb7185;
+  --alert-deep: #e11d48;
+  --amber: #f59e0b;
+  --glass-bg: rgba(86, 90, 82, 0.38);
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.14);
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.72);
+  --ink-dark: #142a26;
+  --ink-dark-muted: rgba(20, 42, 38, 0.74);
+  --ink-alert: #3a0d17;
+  --ink-alert-muted: rgba(58, 13, 23, 0.76);
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --page-bg: #1d1c16;
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --glass-inset: rgba(255, 255, 255, 0.28);
+  --glass-shadow: 0 3rem 8rem -3rem rgba(30, 28, 20, 0.45);
+  --active-pill-bg: #ffffff;
+  --active-pill-ink: #1b1d19;
+  --tab-dock-mobile-bg: rgba(34, 38, 34, 0.72);
+  --card-inset: rgba(255, 255, 255, 0.14);
+  --accent-text: #7ee8d0;
+  --warn-text: #fcd34d;
+  --alert-text: #fda4af;
+  --surface-subtle: rgba(255, 255, 255, 0.09);
+  --surface-subtle-hover: rgba(255, 255, 255, 0.18);
+  --surface-chip: rgba(24, 28, 24, 0.28);
+  --surface-chip-border: rgba(255, 255, 255, 0.16);
+  --cta-pill-bg: #ffffff;
+  --cta-pill-ink: #1b1d19;
+  --tab-inactive-ink: rgba(255, 255, 255, 0.88);
+  --list-head-bg: rgba(24, 28, 24, 0.34);
+  --dial-track: rgba(35, 38, 34, 0.48);
+  --dial-off-arc: rgba(255, 255, 255, 0.22);
+  --dial-tick: rgba(255, 255, 255, 0.24);
+  --dial-tick-active: rgba(255, 255, 255, 0.92);
+  --dial-power-bg: rgba(26, 29, 25, 0.72);
+  --dial-power-ink: rgba(255, 255, 255, 0.65);
+  --dial-power-on-ink: #7ee8d0;
+  --hw-mode-color: #e3fbb0;
+  --room-ready-filter: blur(0px) brightness(1);
 }
 
+/* Spatial Dark Mode — Midnight Obsidian Frosted Glass */
+:root[data-theme="dark"] {
+  --grad: linear-gradient(135deg, #a7f3d0 0%, #34d399 48%, #0d9488 100%);
+  --grad-alert: linear-gradient(135deg, #fda4af 0%, #f43f5e 52%, #be123c 100%);
+  --m2: #5eead4;
+  --m3: #14b8a6;
+  --alert: #fb7185;
+  --alert-deep: #f43f5e;
+  --amber: #fbbf24;
+  --glass-bg: rgba(10, 15, 21, 0.74);
+  --card-bg: rgba(20, 29, 39, 0.66);
+  --card-border: rgba(148, 197, 200, 0.18);
+  --text: #f1f5f9;
+  --muted: rgba(203, 213, 225, 0.72);
+  --ink-dark: #07221e;
+  --ink-dark-muted: rgba(7, 34, 30, 0.78);
+  --ink-alert: #fff1f2;
+  --ink-alert-muted: rgba(255, 241, 242, 0.84);
+  --page-bg: #080c11;
+  --glass-border: rgba(148, 197, 200, 0.22);
+  --glass-inset: rgba(167, 243, 208, 0.12);
+  --glass-shadow: 0 3.2rem 9rem -2.5rem rgba(0, 0, 0, 0.78);
+  --active-pill-bg: #e2f8f0;
+  --active-pill-ink: #0a1715;
+  --tab-dock-mobile-bg: rgba(8, 12, 18, 0.88);
+  --card-inset: rgba(255, 255, 255, 0.08);
+  --accent-text: #5eead4;
+  --warn-text: #fcd34d;
+  --alert-text: #fda4af;
+  --surface-subtle: rgba(255, 255, 255, 0.09);
+  --surface-subtle-hover: rgba(255, 255, 255, 0.18);
+  --surface-chip: rgba(16, 22, 28, 0.68);
+  --surface-chip-border: rgba(148, 197, 200, 0.20);
+  --cta-pill-bg: #e2f8f0;
+  --cta-pill-ink: #0a1715;
+  --tab-inactive-ink: rgba(255, 255, 255, 0.86);
+  --list-head-bg: rgba(9, 14, 20, 0.82);
+  --dial-track: rgba(6, 10, 14, 0.62);
+  --dial-off-arc: rgba(255, 255, 255, 0.22);
+  --dial-tick: rgba(255, 255, 255, 0.24);
+  --dial-tick-active: rgba(255, 255, 255, 0.92);
+  --dial-power-bg: rgba(8, 13, 19, 0.84);
+  --dial-power-ink: rgba(255, 255, 255, 0.65);
+  --dial-power-on-ink: #5eead4;
+  --hw-mode-color: #e3fbb0;
+  --room-ready-filter: blur(5px) brightness(0.9);
+}
+
+/* Fluid scale optimized for full-width desktop workspace */
+html {
+  font-size: clamp(9.2px, calc(100vh / 82), 12px);
+  font-family: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: var(--page-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+  transition: background-color 0.45s var(--out), color 0.35s var(--out);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  width: 100vw;
+  overflow: hidden;
+  user-select: none;
+  background: var(--page-bg);
+  color: var(--text);
+  overscroll-behavior-y: none;
+  transition: background-color 0.45s var(--out), color 0.35s var(--out);
+}
+
+button,
+[role="slider"] {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+[role="slider"]:focus-visible {
+  outline: 2px solid var(--m2);
+  outline-offset: 2px;
+}
+
+/* Core Frosted Glass Material */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(28px) saturate(1.35);
+  -webkit-backdrop-filter: blur(28px) saturate(1.35);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-inset),
+    var(--glass-shadow);
+  transition:
+    background-color 0.45s var(--out),
+    border-color 0.4s var(--out),
+    box-shadow 0.45s var(--out);
+}
+
+.haven-root {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* =========================================================
+   Scene Backdrop (#room)
+   ========================================================= */
+.haven-room {
+  position: fixed;
+  inset: -3%;
+  z-index: 0;
+  overflow: hidden;
+  transform: scale(1.04);
+  filter: blur(18px) brightness(0.92);
+  transition: filter 1.2s var(--out);
+  will-change: transform, filter;
+  background:
+    radial-gradient(65% 75% at 16% 24%, #f4ebd8 0%, #d8cbb1 40%, #9f927a 78%, #6d6352 100%);
+}
+
+.haven-room.is-ready {
+  filter: var(--room-ready-filter);
+}
+
+.haven-room.is-dark {
+  background:
+    radial-gradient(60% 70% at 18% 22%, #11242b 0%, #0b141c 45%, #070b10 82%, #040609 100%);
+}
+
+.haven-room-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s var(--out), filter 0.6s var(--out);
+}
+
+.haven-room.is-dark .haven-room-media {
+  filter: brightness(0.42) saturate(0.7) contrast(1.12);
+}
+
+.haven-room-media.is-loaded {
+  opacity: 1;
+}
+
+.haven-room-night-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(45% 50% at 22% 24%, rgba(20, 184, 166, 0.16) 0%, transparent 65%),
+    radial-gradient(42% 48% at 84% 78%, rgba(56, 189, 248, 0.11) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.haven-room-sun {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    45% 55% at 18% 28%,
+    rgba(255, 236, 190, 0.36),
+    transparent 70%
+  );
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  transition: opacity 0.9s var(--out);
+}
+
+.haven-room-sun.is-dragging {
+  transition-duration: 0.12s;
+}
+
+.haven-room-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    85% 85% at 50% 48%,
+    transparent 52%,
+    rgba(22, 20, 14, 0.38) 100%
+  );
+  pointer-events: none;
+}
+
+.haven-room.is-dark .haven-room-vignette {
+  background: radial-gradient(
+    85% 85% at 50% 48%,
+    transparent 48%,
+    rgba(6, 10, 14, 0.52) 100%
+  );
+}
+
+.haven-room-dim {
+  position: absolute;
+  inset: 0;
+  background: #1b1a14;
+  pointer-events: none;
+  transition: opacity 0.9s var(--out), background-color 0.55s var(--out);
+}
+
+.haven-room.is-dark .haven-room-dim {
+  background: #060a0f;
+}
+
+@keyframes alarmBackdropPulse {
+  0%,
+  100% {
+    opacity: 0.16;
+  }
+  50% {
+    opacity: 0.38;
+  }
+}
+
+.haven-room-alarm {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    80% 80% at 50% 48%,
+    rgba(225, 29, 72, 0.08) 0%,
+    rgba(225, 29, 72, 0.48) 100%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s var(--out);
+}
+
+.haven-room-alarm.is-active {
+  animation: alarmBackdropPulse 1.6s ease-in-out infinite;
+}
+
+/* =========================================================
+   3D Spatial Stage & Fluid Full-Width Workspace
+   ========================================================= */
+.haven-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.haven-spatial-layer {
+  position: relative;
+  width: 100%;
+  max-width: 1920px;
+  height: 100vh;
+  height: 100dvh;
+  padding: 1.4rem 2.0rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3rem;
+}
+
+.haven-workspace {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 1.4rem;
+}
+
+/* =========================================================
+   Top Floating Tab Bar
+   ========================================================= */
+.haven-tabbar {
+  position: relative;
+  top: auto;
+  left: auto;
+  height: 5.6rem;
+  padding: 0.45rem;
+  border-radius: 9999px;
+  z-index: 20;
+  flex-shrink: 0;
+  transform: translate3d(0, -1.8rem, 0);
+  opacity: 0;
+  transition:
+    transform 1s var(--out) 0.2s,
+    opacity 0.9s var(--out) 0.2s,
+    background-color 0.45s var(--out),
+    border-color 0.4s var(--out);
+}
+
+.haven-tabbar.is-ready {
+  transform: none;
+  opacity: 1;
+}
+
+.haven-tabbar-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 100%;
+}
+
+.haven-tab-indicator {
+  position: absolute;
+  top: 0;
+  height: 4.7rem;
+  border-radius: 9999px;
+  background: var(--active-pill-bg);
+  box-shadow: 0 0.4rem 1.4rem -0.2rem rgba(15, 33, 28, 0.16);
+  transition:
+    left 0.48s var(--spring),
+    width 0.48s var(--spring),
+    opacity 0.25s ease,
+    background-color 0.35s var(--out);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.haven-tab-btn {
+  position: relative;
+  z-index: 1;
+  height: 4.7rem;
+  padding: 0 2.1rem;
+  border: none;
+  background: transparent;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 1.42rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--tab-inactive-ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition:
+    color 0.32s var(--out),
+    background-color 0.2s ease;
+}
+
+.haven-tab-btn:hover:not(.is-active) {
+  color: var(--text);
+  background: var(--surface-subtle);
+}
+
+.haven-tab-btn.is-active {
+  color: var(--active-pill-ink);
+}
+
+.haven-tab-icon {
+  width: 1.85rem;
+  height: 1.85rem;
+  flex-shrink: 0;
+}
+
+.haven-tab-label-short {
+  display: none;
+}
+
+.haven-tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.55rem;
+  border-radius: 9999px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  background: rgba(251, 113, 133, 0.9);
+  color: #ffffff;
+}
+
+.haven-tab-btn.is-active .haven-tab-badge {
+  background: #e11d48;
+  color: #ffffff;
+}
+
+.haven-tab-theme,
+.haven-tab-refresh {
+  position: relative;
+  z-index: 1;
+  width: 4.7rem;
+  height: 4.7rem;
+  border: 1px solid var(--surface-chip-border);
+  background: var(--surface-subtle);
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-left: 0.15rem;
+  transition:
+    background-color 0.25s var(--out),
+    border-color 0.25s var(--out),
+    color 0.25s var(--out),
+    transform 0.35s var(--out);
+}
+
+.haven-tab-theme:hover,
+.haven-tab-refresh:hover {
+  background: var(--surface-subtle-hover);
+}
+
+.haven-tab-theme.is-dark {
+  color: #fde68a;
+  border-color: rgba(253, 230, 138, 0.28);
+  background: rgba(253, 230, 138, 0.1);
+}
+
+.haven-tab-theme.is-dark:hover {
+  background: rgba(253, 230, 138, 0.2);
+}
+
+.haven-tab-theme svg,
+.haven-tab-refresh svg {
+  width: 1.85rem;
+  height: 1.85rem;
+  transition: transform 0.55s var(--spring);
+}
+
+.haven-tab-theme:hover svg {
+  transform: rotate(-18deg) scale(1.08);
+}
+
+.haven-tab-refresh:hover svg {
+  transform: rotate(180deg);
+}
+
+.haven-tab-refresh.is-spinning svg {
+  animation: continuousSpin 0.8s linear infinite;
+}
+
+/* =========================================================
+   Left Floating Icon Rail
+   ========================================================= */
+.haven-rail {
+  position: relative;
+  left: auto;
+  top: auto;
+  align-self: center;
+  flex-shrink: 0;
+  width: 6.2rem;
+  padding: 0.75rem;
+  border-radius: 9999px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 20;
+  opacity: 0;
+  transform: translate3d(-3.2rem, 0, 0);
+  transition:
+    transform 0.95s var(--out) 0.28s,
+    opacity 0.85s var(--out) 0.28s,
+    background-color 0.45s var(--out),
+    border-color 0.4s var(--out);
+}
+
+.haven-rail.is-ready {
+  opacity: 1;
+  transform: none;
+}
+
+.haven-rail-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  transform: scale(0.5);
+  transition:
+    transform 0.65s var(--spring),
+    opacity 0.45s var(--out);
+}
+
+.haven-rail.is-ready .haven-rail-slot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.haven-rail-btn {
+  width: 4.8rem;
+  height: 4.8rem;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: var(--tab-inactive-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    transform 0.3s var(--spring),
+    background-color 0.28s var(--out),
+    color 0.28s var(--out);
+}
+
+.haven-rail-btn svg {
+  width: 2.15rem;
+  height: 2.15rem;
+}
+
+.haven-rail-btn:hover {
+  transform: scale(1.08);
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+
+.haven-rail-btn.is-active {
+  background: var(--active-pill-bg);
+  color: var(--active-pill-ink);
+  box-shadow: 0 0.4rem 1.4rem -0.3rem rgba(15, 33, 28, 0.18);
+}
+
+.haven-rail-tooltip {
+  position: absolute;
+  left: calc(100% + 1.4rem);
+  top: 50%;
+  transform: translate3d(-0.8rem, -50%, 0);
+  opacity: 0;
+  pointer-events: none;
+  padding: 0.65rem 1.25rem;
+  border-radius: 9999px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  z-index: 40;
+  transition:
+    opacity 0.25s var(--out),
+    transform 0.32s var(--out);
+}
+
+.haven-rail-slot:hover .haven-rail-tooltip,
+.haven-rail-slot:focus-within .haven-rail-tooltip {
+  opacity: 1;
+  transform: translate3d(0, -50%, 0);
+}
+
+/* =========================================================
+   Main Floating Glass Window (Fluid CSS Grid)
+   ========================================================= */
+.haven-window {
+  position: relative;
+  left: auto;
+  top: auto;
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  height: 100%;
+  border-radius: 3.4rem;
+  padding: 1.8rem;
+  overflow: hidden;
+  transform: translateZ(-260px) translateY(6rem) scale(0.9);
+  opacity: 0;
+  transition:
+    transform 1.35s var(--out),
+    opacity 1.05s var(--out),
+    background-color 0.45s var(--out),
+    border-color 0.4s var(--out),
+    box-shadow 0.4s var(--out);
+}
+
+.haven-bento-grid {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template-columns: minmax(0, 1fr) clamp(35rem, 26.5vw, 44rem);
+  gap: 1.6rem;
+}
+
+.haven-col-left {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 16.2rem;
+  gap: 1.4rem;
+  min-width: 0;
+  min-height: 0;
+}
+
+.haven-bottom-strip {
+  display: grid;
+  grid-template-columns: 1fr 1.24fr 1fr;
+  gap: 1.4rem;
+  min-width: 0;
+  min-height: 0;
+}
+
+.haven-pill-stack {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 1.1rem;
+  min-width: 0;
+  min-height: 0;
+}
+
+.haven-col-right {
+  display: grid;
+  grid-template-rows: minmax(0, 1.55fr) minmax(19.5rem, 0.92fr);
+  gap: 1.4rem;
+  min-width: 0;
+  min-height: 0;
+}
+
+.haven-window.is-ready {
+  transform: none;
+  opacity: 1;
+}
+
+.haven-window.is-alarm {
+  border-color: rgba(251, 113, 133, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 209, 199, 0.4),
+    0 0 0 1px rgba(251, 113, 133, 0.32),
+    0 3rem 8rem -2.5rem rgba(225, 29, 72, 0.5);
+}
+
+/* Shared inner cards */
+.haven-card {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 2.6rem;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: inset 0 1px 0 var(--card-inset);
+  overflow: hidden;
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(2.2rem) scale(0.97);
+  transition:
+    opacity 0.72s var(--out),
+    filter 0.72s var(--out),
+    transform 0.72s var(--out),
+    background 0.45s var(--out),
+    border-color 0.35s var(--out),
+    box-shadow 0.35s var(--out);
+}
+
+.haven-card.is-ready {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0) scale(1);
+}
+
+.haven-card.is-dipping {
+  transform: translateY(0.45rem) scale(0.985) !important;
+  transition-duration: 0.24s !important;
+}
+
+.haven-card.is-highlighted {
+  border-color: rgba(126, 232, 208, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 0 1px rgba(126, 232, 208, 0.4),
+    0 1.4rem 3.4rem -1.2rem rgba(60, 196, 180, 0.42);
+}
+
+/* Staggered card intro delays */
+.haven-camera {
+  transition-delay: 0.26s;
+}
+.haven-dial-card {
+  transition-delay: 0.34s;
+}
+.haven-scene-pill {
+  transition-delay: 0.42s;
+}
+.haven-lights-card {
+  transition-delay: 0.48s;
+}
+.haven-appliance-card {
+  transition-delay: 0.54s;
+}
+.haven-slider-pill {
+  transition-delay: 0.60s;
+}
+.haven-music-card {
+  transition-delay: 0.66s;
+}
+
+.haven-card.is-ready {
+  transition-delay: 0s;
+}
+
+@keyframes havenRollIn {
+  0% {
+    opacity: 0;
+    transform: translateY(0.85rem);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.haven-roll-in {
+  display: inline-block;
+  animation: havenRollIn 0.45s var(--out) both;
+}
+
+@keyframes continuousSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes livePulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(126, 232, 208, 0.65);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.16);
+    box-shadow: 0 0 0 0.45rem rgba(126, 232, 208, 0);
+  }
+}
+
+@keyframes alarmDotPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.8);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.2);
+    box-shadow: 0 0 0 0.55rem rgba(251, 113, 133, 0);
+  }
+}
+
+/* =========================================================
+   6.1 Live AI Camera Card
+   ========================================================= */
+.haven-camera {
+  padding: 0;
+  z-index: 5;
+  transition:
+    border-radius 0.55s var(--ease),
+    opacity 0.72s var(--out),
+    filter 0.72s var(--out),
+    transform 0.72s var(--out),
+    border-color 0.35s var(--out);
+}
+
+.haven-camera.is-expanded {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 3.4rem;
+  z-index: 30;
+  border-color: transparent;
+}
+
+.haven-camera-media-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0a0d0f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+
+.haven-camera-video-box {
+  position: relative;
+  width: min(100cqw, calc(100cqh * var(--vid-aspect, 1.777778)));
+  aspect-ratio: var(--vid-aspect, 1.777778);
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.haven-camera-video-box.is-calibrating {
+  cursor: crosshair;
+}
+
+.haven-camera-stream {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  pointer-events: none;
+}
+
+.haven-camera-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.haven-camera-fallback-title {
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: #fda4af;
+}
+
+.haven-camera-fallback-sub {
+  font-size: 1.25rem;
+  color: var(--muted);
+}
+
+.haven-camera-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.045) 0px,
+    rgba(255, 255, 255, 0.045) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.haven-camera-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(16, 18, 14, 0.56) 0%, transparent 34%),
+    linear-gradient(0deg, rgba(16, 18, 14, 0.78) 0%, rgba(16, 18, 14, 0.25) 28%, transparent 52%);
+  pointer-events: none;
+}
+
+.haven-camera-curtain {
+  position: absolute;
+  inset: 0;
+  background: #141714;
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.haven-camera-curtain.is-covering {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.22s var(--ease);
+}
+
+.haven-camera-curtain.is-revealing {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.34s var(--out);
+}
+
+.haven-camera-top {
+  position: absolute;
+  top: 5.4rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.haven-camera-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  pointer-events: auto;
+}
+
+.haven-live-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 1.15rem;
+  border-radius: 9999px;
+  background: rgba(20, 24, 20, 0.58);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.haven-live-chip.is-alarm {
+  background: rgba(159, 18, 57, 0.78);
+  border-color: rgba(255, 209, 199, 0.5);
+}
+
+.haven-live-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  background: var(--m2);
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+.haven-live-chip.is-alarm .haven-live-dot {
+  background: #ffd1c7;
+  animation: alarmDotPulse 1s ease-in-out infinite;
+}
+
+.haven-rec-clock {
+  padding: 0.45rem 1.05rem;
+  border-radius: 9999px;
+  background: rgba(20, 22, 18, 0.52);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.haven-cam-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 3.1rem;
+  padding: 0 1.15rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(24, 28, 24, 0.58);
+  backdrop-filter: blur(12px);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.25s var(--spring), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.haven-cam-chip-btn:hover {
+  transform: scale(1.04);
+  background: rgba(24, 28, 24, 0.78);
+}
+
+.haven-cam-chip-btn.is-primary {
+  background: var(--grad);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: var(--ink-dark);
+}
+
+.haven-cam-chip-btn.is-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.haven-cam-chip-btn svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.haven-cam-icon-btn {
+  width: 3.3rem;
+  height: 3.3rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(24, 28, 24, 0.55);
+  backdrop-filter: blur(12px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.25s var(--spring), background-color 0.2s ease;
+}
+
+.haven-cam-icon-btn:hover {
+  transform: scale(1.08);
+  background: rgba(24, 28, 24, 0.78);
+}
+
+.haven-cam-icon-btn svg {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+
+.haven-behavior-panel {
+  position: absolute;
+  z-index: 11;
+  inset: 6rem 1.5rem auto auto;
+  width: min(42rem, calc(100% - 3rem));
+  max-height: calc(100% - 14rem);
+  overflow: auto;
+  border-radius: 1.4rem;
+  box-shadow: 0 8px 26px #0004;
+}
+
+.haven-behavior-panel .text-xs {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.haven-behavior-panel section {
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+
+.haven-camera-bottom {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.7rem;
+  right: 1.5rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.haven-camera-bottom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  pointer-events: auto;
+}
+
+.haven-camera-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.haven-camera-title {
+  font-size: 1.95rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.haven-camera-sub {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.haven-roi-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.haven-roi-marker {
+  position: absolute;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin-left: -1.1rem;
+  margin-top: -1.1rem;
+  border-radius: 9999px;
+  background: #3cc4b4;
+  border: 2px solid #ffffff;
+  color: var(--ink-dark);
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0.2rem 0.8rem rgba(0, 0, 0, 0.45);
+}
+
+.haven-roi-banner {
+  position: absolute;
+  top: 5.5rem;
+  left: 1.5rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 9999px;
+  background: rgba(20, 42, 38, 0.86);
+  border: 1px solid rgba(126, 232, 208, 0.5);
+  color: #e3fbb0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  z-index: 12;
+  pointer-events: none;
+  backdrop-filter: blur(12px);
+}
+
+/* =========================================================
+   6.2 Security Loitering Dial Card (Thermostat-style)
+   ========================================================= */
+.haven-dial-card {
+  padding: 2.0rem 2.4rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.haven-dial-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.0rem;
+}
+
+.haven-dial-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.haven-dial-title {
+  margin: 0;
+  font-size: 2.3rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.haven-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: fit-content;
+  padding: 0.35rem 1.05rem 0.35rem 0.85rem;
+  border-radius: 9999px;
+  background: var(--surface-chip);
+  border: 1px solid var(--surface-chip-border);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.haven-status-dot {
+  width: 0.72rem;
+  height: 0.72rem;
+  border-radius: 9999px;
+}
+
+.haven-status-chip.is-armed .haven-status-dot {
+  background: var(--m3);
+  box-shadow: 0 0 0.8rem rgba(20, 184, 166, 0.65);
+}
+
+.haven-status-chip.is-alarm .haven-status-dot {
+  background: var(--alert);
+  animation: alarmDotPulse 1s ease-in-out infinite;
+}
+
+.haven-status-chip.is-off .haven-status-dot {
+  background: var(--muted);
+}
+
+.haven-dial-gear {
+  width: 4.2rem;
+  height: 4.2rem;
+  border-radius: 9999px;
+  border: 1px solid var(--surface-chip-border);
+  background: var(--surface-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.haven-dial-gear svg {
+  width: 2rem;
+  height: 2rem;
+  transition: transform 0.55s var(--out);
+}
+
+.haven-dial-gear:hover {
+  background: var(--surface-subtle-hover);
+}
+
+.haven-dial-gear:hover svg {
+  transform: rotate(120deg);
+}
+
+.haven-dial-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -0.6rem;
+}
+
+.haven-dial-svg {
+  width: 25.4rem;
+  height: 25.4rem;
+  overflow: visible;
+  cursor: grab;
+  touch-action: none;
+  transition: filter 0.45s var(--out), opacity 0.45s var(--out);
+}
+
+.haven-dial-svg:active {
+  cursor: grabbing;
+}
+
+.haven-dial-svg.is-off {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.haven-dial-track {
+  stroke: var(--dial-track);
+}
+
+.haven-dial-tick {
+  stroke: var(--dial-tick);
+}
+
+.haven-dial-tick.is-active {
+  stroke: var(--dial-tick-active);
+}
+
+.haven-dial-knob {
+  filter: drop-shadow(0 0.25rem 0.55rem rgba(15, 22, 18, 0.35));
+}
+
+.haven-dial-power {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6.2rem;
+  height: 6.2rem;
+  border-radius: 9999px;
+  border: 1px solid var(--surface-chip-border);
+  background: var(--dial-power-bg);
+  color: var(--dial-power-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0.6rem 1.8rem -0.6rem rgba(15, 33, 28, 0.20);
+  transition:
+    transform 0.25s var(--spring),
+    box-shadow 0.45s var(--out),
+    border-color 0.4s ease,
+    color 0.3s ease,
+    background-color 0.35s ease;
+}
+
+.haven-dial-power svg {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+.haven-dial-power:hover {
+  transform: translate(-50%, -50%) scale(1.07);
+}
+
+.haven-dial-power.is-on {
+  color: var(--dial-power-on-ink);
+  border-color: rgba(20, 184, 166, 0.45);
+  box-shadow:
+    0 0 2.4rem rgba(45, 212, 191, 0.35),
+    inset 0 0 1.4rem rgba(45, 212, 191, 0.14);
+}
+
+.haven-dial-power.is-alarm {
+  color: #ffd1c7;
+  border-color: rgba(251, 113, 133, 0.75);
+  box-shadow:
+    0 0 3rem rgba(225, 29, 72, 0.55),
+    inset 0 0 1.4rem rgba(251, 113, 133, 0.28);
+}
+
+.haven-dial-readout {
+  position: absolute;
+  bottom: -0.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  text-align: center;
+}
+
+.haven-dial-big {
+  font-size: 4.3rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--text);
+}
+
+.haven-dial-sub {
+  margin-top: 0.3rem;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   6.3 Alarm / Panic Pill (Scene Pill style)
+   ========================================================= */
+.haven-scene-pill {
+  border-radius: 2.4rem;
+  padding: 0 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.haven-scene-pill.is-alarm {
+  background: rgba(159, 18, 57, 0.42);
+  border-color: rgba(251, 113, 133, 0.55);
+}
+
+@keyframes limeRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+.haven-scene-ripple {
+  position: absolute;
+  width: 52rem;
+  height: 52rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(251, 113, 133, 0.7) 0%, rgba(225, 29, 72, 0.25) 50%, transparent 72%);
+  pointer-events: none;
+  animation: limeRipple 0.9s var(--out) forwards;
+}
+
+.haven-scene-ripple.is-mint {
+  background: radial-gradient(circle, rgba(227, 251, 176, 0.72) 0%, rgba(126, 232, 208, 0.35) 50%, transparent 72%);
+}
+
+.haven-scene-orb {
+  position: relative;
+  z-index: 1;
+  width: 4.2rem;
+  height: 4.2rem;
+  border-radius: 9999px;
+  background: var(--grad-alert);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0.6rem 1.6rem -0.4rem rgba(225, 29, 72, 0.45);
+}
+
+.haven-scene-orb.is-mint {
+  background: var(--grad);
+  color: var(--ink-dark);
+  box-shadow: 0 0.6rem 1.6rem -0.4rem rgba(126, 232, 208, 0.45);
+}
+
+.haven-scene-orb svg {
+  width: 1.95rem;
+  height: 1.95rem;
+}
+
+.haven-scene-meta {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.haven-scene-title {
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.haven-scene-sub {
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.haven-scene-play {
+  position: relative;
+  z-index: 1;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 9999px;
+  border: 1px solid var(--surface-chip-border);
+  background: var(--surface-subtle);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.28s var(--spring), background-color 0.22s ease;
+}
+
+.haven-scene-play svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.haven-scene-play:hover:not(:disabled) {
+  transform: scale(1.08);
+  background: var(--surface-subtle-hover);
+}
+
+.haven-scene-play:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   6.4 Sensor Status Card (Appliance Card style)
+   ========================================================= */
+.haven-appliance-card {
+  padding: 1.6rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.haven-appliance-card.is-door-open {
+  border-color: rgba(251, 113, 133, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 209, 199, 0.3),
+    0 1.4rem 3.2rem -1.4rem rgba(225, 29, 72, 0.45);
+}
+
+.haven-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.haven-appliance-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.haven-circle-icon {
+  width: 3.9rem;
+  height: 3.9rem;
+  border-radius: 9999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--surface-chip-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  transition: background 0.35s var(--out), color 0.35s var(--out), border-color 0.35s ease;
+}
+
+.haven-circle-icon.is-mint {
+  background: var(--grad);
+  color: var(--ink-dark);
+  border-color: transparent;
+}
+
+.haven-circle-icon.is-amber {
+  background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%);
+  color: #451a03;
+  border-color: transparent;
+}
+
+.haven-circle-icon.is-alert {
+  background: var(--grad-alert);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.haven-circle-icon svg {
+  width: 2.05rem;
+  height: 2.05rem;
+}
+
+.haven-mqtt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  background: var(--surface-chip);
+  border: 1px solid var(--surface-chip-border);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.haven-mqtt-chip.is-online {
+  color: var(--accent-text);
+  border-color: rgba(13, 148, 136, 0.32);
+}
+
+.haven-mqtt-chip.is-offline {
+  color: var(--alert-text);
+  border-color: rgba(225, 29, 72, 0.32);
+}
+
+.haven-mqtt-dot {
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 9999px;
+  background: currentColor;
+}
+
+.haven-sensor-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.haven-sensor-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+
+.haven-sensor-row strong {
+  font-weight: 700;
+}
+
+.haven-sensor-row .val-ok {
+  color: var(--accent-text);
+}
+
+.haven-sensor-row .val-warn {
+  color: var(--warn-text);
+}
+
+.haven-sensor-row .val-alert {
+  color: var(--alert-text);
+}
+
+.haven-card-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.haven-card-labels {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.haven-card-title {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.haven-card-sub {
+  font-size: 1.12rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Pill Toggle Switch */
+.haven-toggle {
+  position: relative;
+  width: 5.2rem;
+  height: 3rem;
+  padding: 0.35rem;
+  border-radius: 9999px;
+  border: 1px solid var(--surface-chip-border);
+  background: var(--surface-subtle-hover);
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  transition: background-color 0.32s var(--out), border-color 0.32s ease;
+}
+
+.haven-toggle.is-on {
+  background: var(--m3);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.haven-toggle.is-on.is-dark-track {
+  background: rgba(16, 44, 39, 0.85);
+  border-color: rgba(16, 44, 39, 0.25);
+}
+
+.haven-toggle.is-alarm-track {
+  background: rgba(76, 5, 25, 0.85);
+  border-color: rgba(255, 209, 199, 0.35);
+}
+
+.haven-toggle-thumb {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.25);
+  transform: translateX(0);
+  transition: transform 0.38s var(--spring);
+}
+
+.haven-toggle.is-on .haven-toggle-thumb {
+  transform: translateX(2.1rem);
+}
+
+/* =========================================================
+   6.5 Security Mode Hero Card (Lights Card style)
+   ========================================================= */
+.haven-lights-card {
+  padding: 1.6rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.haven-lights-card.is-on {
+  background: var(--grad);
+  border-color: rgba(255, 255, 255, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 1.8rem 4rem -1.8rem rgba(60, 196, 180, 0.45);
+  color: var(--ink-dark);
+}
+
+.haven-lights-card.is-alarm {
+  background: var(--grad-alert);
+  border-color: rgba(255, 209, 199, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 1.8rem 4.2rem -1.6rem rgba(225, 29, 72, 0.6);
+  color: var(--ink-alert);
+}
+
+.haven-lights-card.is-on .haven-card-title {
+  color: var(--ink-dark);
+}
+
+.haven-lights-card.is-on .haven-card-sub {
+  color: var(--ink-dark-muted);
+}
+
+.haven-lights-card.is-alarm .haven-card-title {
+  color: var(--ink-alert);
+}
+
+.haven-lights-card.is-alarm .haven-card-sub {
+  color: var(--ink-alert-muted);
+}
+
+.haven-lights-orb {
+  position: relative;
+  width: 5.2rem;
+  height: 5.2rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.haven-lights-card.is-on .haven-lights-orb {
+  background: rgba(255, 255, 255, 0.48);
+  border-color: rgba(255, 255, 255, 0.68);
+  color: var(--ink-dark);
+}
+
+.haven-lights-card.is-alarm .haven-lights-orb {
+  background: rgba(255, 255, 255, 0.48);
+  border-color: rgba(255, 255, 255, 0.72);
+  color: var(--ink-alert);
+}
+
+.haven-lights-orb svg {
+  position: relative;
+  z-index: 1;
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.haven-lights-glow {
+  position: absolute;
+  inset: -1.4rem;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 248, 196, 0.9) 0%,
+    rgba(244, 255, 178, 0.38) 45%,
+    transparent 74%
+  );
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.haven-lights-state {
+  font-size: 1.35rem;
+  font-weight: 700;
+  padding-top: 0.4rem;
+  color: var(--muted);
+}
+
+.haven-lights-card.is-on .haven-lights-state {
+  color: var(--ink-dark);
+}
+
+.haven-lights-card.is-alarm .haven-lights-state {
+  color: var(--ink-alert);
+}
+
+/* =========================================================
+   6.6 Threshold Slider Pill (Brightness Slider style)
+   ========================================================= */
+.haven-slider-pill {
+  border-radius: 2.4rem;
+  cursor: ew-resize;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  transition:
+    filter 0.45s var(--out),
+    opacity 0.45s var(--out),
+    transform 0.35s var(--out),
+    border-color 0.35s ease;
+}
+
+.haven-slider-pill.is-disabled {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.haven-slider-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 2.6rem;
+  background: var(--grad);
+  transition: width 0.14s var(--out);
+  pointer-events: none;
+}
+
+.haven-slider-pill.is-dragging .haven-slider-fill {
+  transition: none;
+}
+
+.haven-slider-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 0 2rem 0 1.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.haven-slider-sun {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-dark);
+  transition: transform 0.12s linear;
+}
+
+.haven-slider-sun svg {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+.haven-slider-value {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 0.15rem 0.6rem rgba(18, 28, 24, 0.52);
+  transition: color 0.25s var(--out), text-shadow 0.25s var(--out);
+}
+
+.haven-slider-pill.is-high-fill:not(.is-disabled) .haven-slider-value {
+  color: var(--ink-dark);
+  text-shadow: none;
+}
+
+/* =========================================================
+   6.7 Incident Preview Card (Music Player Card style)
+   ========================================================= */
+.haven-music-card {
+  padding: 1.7rem 1.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 1.1rem;
+}
+
+.haven-incident-top-row {
+  display: flex;
+  align-items: center;
+  gap: 1.3rem;
+  flex: 1;
+  min-height: 0;
+}
+
+.haven-incident-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.haven-incident-bottom-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.haven-music-art-frame {
+  position: relative;
+  width: 9.6rem;
+  height: 9.6rem;
+  border-radius: 1.6rem;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #232a26;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 1rem 2.4rem -1rem rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  padding: 0;
+}
+
+.haven-music-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes artClipWipe {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    transform: scale(1.06);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+.haven-art-wipe {
+  z-index: 2;
+  animation: artClipWipe 0.6s var(--out) both;
+}
+
+.haven-music-art-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  text-align: center;
+  background: var(--grad);
+  color: var(--ink-dark);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.haven-music-art-fallback.is-alert {
+  background: var(--grad-alert);
+  color: #ffffff;
+}
+
+.haven-music-art-fallback svg {
+  width: 3.4rem;
+  height: 3.4rem;
+}
+
+.haven-music-body {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.1rem 0.4rem 0.1rem 0;
+}
+
+.haven-music-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.haven-now-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 1rem 0.35rem 0.45rem;
+  border-radius: 9999px;
+  background: var(--surface-chip);
+  border: 1px solid var(--surface-chip-border);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.haven-note-badge {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 9999px;
+  background: var(--grad);
+  color: var(--ink-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.haven-note-badge.is-alert {
+  background: var(--grad-alert);
+  color: #ffffff;
+}
+
+.haven-note-badge svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.haven-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.22rem;
+  height: 1.15rem;
+  margin-left: 0.1rem;
+}
+
+.haven-eq i {
+  display: block;
+  width: 0.22rem;
+  height: 0.4rem;
+  border-radius: 9999px;
+  background: var(--alert);
+  transform-origin: bottom;
+}
+
+@keyframes eqBounce {
+  0%,
+  100% {
+    height: 0.35rem;
+  }
+  50% {
+    height: 1.1rem;
+  }
+}
+
+.haven-eq.is-playing i:nth-child(1) {
+  animation: eqBounce 0.72s ease-in-out infinite;
+}
+.haven-eq.is-playing i:nth-child(2) {
+  animation: eqBounce 0.54s ease-in-out 0.18s infinite;
+}
+.haven-eq.is-playing i:nth-child(3) {
+  animation: eqBounce 0.68s ease-in-out 0.32s infinite;
+}
+
+.haven-music-time {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.haven-music-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.haven-music-title {
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.haven-music-artist {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.haven-music-progress {
+  position: relative;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--surface-subtle-hover);
+  overflow: hidden;
+}
+
+.haven-music-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--grad);
+  transition: width 0.35s var(--out);
+}
+
+.haven-music-progress-fill.is-alert {
+  background: var(--grad-alert);
+}
+
+.haven-music-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.haven-music-btn {
+  width: 3.3rem;
+  height: 3.3rem;
+  border-radius: 9999px;
+  border: 1px solid var(--surface-chip-border);
+  background: var(--surface-subtle);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.22s var(--spring), background-color 0.2s ease;
+}
+
+.haven-music-btn svg {
+  width: 1.7rem;
+  height: 1.7rem;
+}
+
+.haven-music-btn:hover:not(:disabled) {
+  background: var(--surface-subtle-hover);
+  transform: scale(1.08);
+}
+
+.haven-music-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.haven-open-logs-btn {
+  height: 3.3rem;
+  padding: 0 1.4rem;
+  border-radius: 9999px;
+  border: none;
+  background: var(--cta-pill-bg);
+  color: var(--cta-pill-ink);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  box-shadow: 0 0.6rem 1.6rem -0.5rem rgba(18, 22, 16, 0.28);
+  transition: transform 0.25s var(--spring), background-color 0.2s ease;
+}
+
+.haven-open-logs-btn:hover {
+  transform: scale(1.05);
+}
+
+/* =========================================================
+   Sub-views (Incidents & Hardware inside .haven-window)
+   ========================================================= */
+.haven-subview {
+  position: absolute;
+  inset: 0;
+  padding: 2.6rem 2.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  overflow-y: auto;
+  animation: havenRollIn 0.45s var(--out) both;
+}
+
+.haven-subview::-webkit-scrollbar {
+  width: 0.7rem;
+}
+.haven-subview::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.24);
+  border-radius: 9999px;
+}
+
+.haven-subview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+}
+
+.haven-subview-title {
+  margin: 0;
+  font-size: 2.4rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+.haven-subview-sub {
+  margin: 0.25rem 0 0;
+  font-size: 1.3rem;
+  color: var(--muted);
+}
+
+.haven-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.haven-pill-btn {
+  height: 3.6rem;
+  padding: 0 1.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--surface-chip-border);
+  background: var(--surface-chip);
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--spring);
+}
+
+.haven-pill-btn:hover {
+  background: var(--surface-subtle-hover);
+}
+
+.haven-pill-btn.is-active {
+  background: var(--cta-pill-bg);
+  color: var(--cta-pill-ink);
+  border-color: var(--cta-pill-bg);
+}
+
+.haven-pill-btn.is-danger {
+  color: #fecdd3;
+  border-color: rgba(251, 113, 133, 0.42);
+  background: rgba(159, 18, 57, 0.30);
+}
+
+.haven-pill-btn.is-danger:hover {
+  background: rgba(225, 29, 72, 0.62);
+  color: #ffffff;
+}
+
+.haven-list-panel {
+  border-radius: 2.6rem;
+  background: rgba(54, 58, 52, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.haven-list-scroll {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.haven-list-scroll::-webkit-scrollbar {
+  width: 0.6rem;
+}
+.haven-list-scroll::-webkit-scrollbar-thumb {
+  background: var(--surface-subtle-hover);
+  border-radius: 9999px;
+}
+
+.haven-log-row {
+  display: grid;
+  grid-template-columns: 16rem 18rem 1fr 9rem 11rem;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.35rem 2rem;
+  border-bottom: 1px solid var(--card-border);
+  font-size: 1.3rem;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.haven-log-row:not(.is-head) {
+  cursor: pointer;
+}
+
+.haven-log-row:hover {
+  background: var(--surface-subtle);
+}
+
+.haven-log-row.is-unread {
+  background: rgba(251, 113, 133, 0.14);
+  box-shadow: inset 3px 0 0 #fb7185;
+}
+
+.haven-log-row.is-unread:hover {
+  background: rgba(251, 113, 133, 0.22);
+}
+
+.haven-log-row.is-unread .haven-log-desc {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.haven-log-row.is-read .haven-log-desc {
+  color: var(--muted);
+}
+
+.haven-log-time-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.haven-unread-dot {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 9999px;
+  background: #fb7185;
+  flex-shrink: 0;
+  box-shadow: 0 0 0.8rem rgba(251, 113, 133, 0.85);
+}
+
+.haven-log-row.is-head {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--list-head-bg);
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(12px);
+  z-index: 2;
+}
+
+.haven-event-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  padding: 0.35rem 1rem;
+  border-radius: 9999px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.haven-event-badge.is-loitering {
+  background: rgba(245, 158, 11, 0.24);
+  color: #fde68a;
+  border: 1px solid rgba(252, 211, 77, 0.42);
+}
+
+.haven-event-badge.is-door {
+  background: rgba(225, 29, 72, 0.28);
+  color: #fecdd3;
+  border: 1px solid rgba(251, 113, 133, 0.45);
+}
+
+.haven-event-badge.is-manual {
+  background: rgba(168, 85, 247, 0.28);
+  color: #e9d5ff;
+  border: 1px solid rgba(216, 180, 254, 0.45);
+}
+
+.haven-hw-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.haven-hw-tile {
+  border-radius: 2.2rem;
+  padding: 1.7rem 1.8rem;
+  background: rgba(54, 58, 52, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.haven-hw-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.haven-hw-pin {
+  padding: 0.28rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(24, 28, 24, 0.30);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.haven-hw-name {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.haven-hw-mode {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--hw-mode-color);
+  line-height: 1.4;
+}
+
+.haven-hw-desc {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.haven-mqtt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.haven-topic-card {
+  border-radius: 1.8rem;
+  padding: 1.3rem 1.6rem;
+  background: rgba(34, 38, 34, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.haven-topic-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.haven-topic-sample {
+  color: var(--text);
+}
+
+.haven-topic-meta {
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+
+/* =========================================================
+   Snapshot Lightbox & Toast
+   ========================================================= */
+.haven-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(12, 14, 12, 0.72);
+  backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  animation: havenRollIn 0.28s var(--out) both;
+}
+
+.haven-lightbox-panel {
+  max-width: 96rem;
+  width: 100%;
+  border-radius: 3.2rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.haven-lightbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.6rem 2.2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.haven-lightbox-img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  background: #0d100e;
+  display: block;
+}
+
+.haven-toast {
+  position: fixed;
+  bottom: 2.6rem;
+  left: 50%;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.8rem 0.85rem 0.95rem;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-50%, 2.4rem, 0) scale(0.96);
+  transition:
+    transform 0.65s var(--out),
+    opacity 0.45s var(--out);
+}
+
+.haven-toast.is-visible {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+
+.haven-toast-check {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 9999px;
+  background: var(--grad);
+  color: var(--ink-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.haven-toast-check.is-alert {
+  background: var(--grad-alert);
+  color: #ffffff;
+}
+
+.haven-toast-check svg {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+.haven-toast-text {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* Dark Mode surface refinements */
+:root[data-theme="dark"] .haven-list-panel,
+:root[data-theme="dark"] .haven-hw-tile {
+  background: rgba(15, 23, 32, 0.68);
+  border-color: rgba(148, 197, 200, 0.16);
+}
+
+:root[data-theme="dark"] .haven-topic-card {
+  background: rgba(8, 13, 19, 0.72);
+  border-color: rgba(148, 197, 200, 0.16);
+}
+
+:root[data-theme="dark"] .haven-log-row.is-head {
+  background: rgba(9, 14, 20, 0.82);
+}
+
+:root[data-theme="dark"] .haven-log-row:hover {
+  background: rgba(94, 234, 212, 0.06);
+}
+
+:root[data-theme="dark"] .haven-log-row.is-unread {
+  background: rgba(251, 113, 133, 0.11);
+  box-shadow: inset 3px 0 0 #fb7185;
+}
+
+:root[data-theme="dark"] .haven-log-row.is-unread:hover {
+  background: rgba(251, 113, 133, 0.18);
+}
+
+:root[data-theme="dark"] .haven-unread-dot {
+  background: #fb7185;
+  box-shadow: 0 0 0.8rem rgba(251, 113, 133, 0.85);
+}
+
+:root[data-theme="dark"] .haven-pill-btn.is-danger {
+  color: #fecdd3;
+  border-color: rgba(251, 113, 133, 0.4);
+  background: rgba(159, 18, 57, 0.32);
+}
+
+:root[data-theme="dark"] .haven-event-badge.is-loitering {
+  background: rgba(245, 158, 11, 0.24);
+  color: #fde68a;
+  border-color: rgba(252, 211, 77, 0.4);
+}
+
+:root[data-theme="dark"] .haven-event-badge.is-door {
+  background: rgba(225, 29, 72, 0.28);
+  color: #fecdd3;
+  border-color: rgba(251, 113, 133, 0.45);
+}
+
+:root[data-theme="dark"] .haven-event-badge.is-manual {
+  background: rgba(168, 85, 247, 0.28);
+  color: #e9d5ff;
+  border-color: rgba(216, 180, 254, 0.45);
+}
+
+:root[data-theme="dark"] .haven-scene-pill.is-alarm {
+  background: rgba(159, 18, 57, 0.45);
+  border-color: rgba(251, 113, 133, 0.55);
+}
+
+:root[data-theme="dark"] .haven-dial-power {
+  background: rgba(8, 13, 19, 0.84);
+  border-color: rgba(148, 197, 200, 0.22);
+}
+
+:root[data-theme="dark"] .haven-music-art-frame {
+  background: #0c1218;
+  border-color: rgba(148, 197, 200, 0.18);
+}
+
+:root[data-theme="dark"] .haven-lightbox {
+  background: rgba(3, 6, 10, 0.82);
+}
+
+:root[data-theme="dark"] .haven-tab-indicator {
+  box-shadow: 0 0.6rem 2rem -0.5rem rgba(94, 234, 212, 0.28);
+}
+
+:root[data-theme="dark"] .haven-toggle.is-on.is-dark-track {
+  background: rgba(4, 24, 20, 0.88);
+}
+
+:root[data-theme="dark"] .haven-lights-card.is-alarm {
+  border-color: rgba(251, 113, 133, 0.7);
+}
+
+/* =========================================================
+   Responsive Layout — iOS, Android & Tablets (<= 900px)
+   ========================================================= */
+@media (max-width: 900px) {
+  html {
+    font-size: 10px;
+  }
+
+  body {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .glass {
+    backdrop-filter: blur(20px) saturate(1.25);
+    -webkit-backdrop-filter: blur(20px) saturate(1.25);
+  }
+
+  .haven-root {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: visible;
+  }
+
+  .haven-room {
+    inset: 0;
+    transform: translate3d(0, 0, 0) !important;
+    filter: none !important;
+  }
+
+  .haven-stage {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    perspective: none;
+    align-items: flex-start;
+  }
+
+  .haven-spatial-layer {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    padding:
+      max(1.2rem, env(safe-area-inset-top))
+      max(1.2rem, env(safe-area-inset-right))
+      calc(9.4rem + env(safe-area-inset-bottom))
+      max(1.2rem, env(safe-area-inset-left));
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.2rem;
+    transform: none !important;
+    transform-style: flat !important;
+    will-change: auto !important;
+  }
+
+  .haven-workspace {
+    display: block;
+    width: 100%;
+    flex: none;
+  }
+
+  /* Fixed bottom thumb-friendly frosted dock for iOS & Android */
+  .haven-tabbar {
+    position: fixed;
+    top: auto;
+    left: max(1.0rem, env(safe-area-inset-left));
+    right: max(1.0rem, env(safe-area-inset-right));
+    bottom: max(1.0rem, env(safe-area-inset-bottom));
+    transform: none !important;
+    opacity: 1;
+    width: auto;
+    height: 5.8rem;
+    padding: 0.45rem;
+    z-index: 60;
+    background: var(--tab-dock-mobile-bg);
+    border-color: var(--glass-border);
+    box-shadow: 0 1.2rem 3.2rem rgba(0, 0, 0, 0.45);
+  }
+
+  :root[data-theme="dark"] .haven-tabbar {
+    box-shadow: 0 1.2rem 3.2rem rgba(0, 0, 0, 0.55);
+  }
+
+  .haven-tabbar-track {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.25rem;
+  }
+
+  .haven-tab-btn {
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+    height: 4.8rem;
+    padding: 0 0.7rem;
+    font-size: 1.2rem;
+    gap: 0.45rem;
+  }
+
+  .haven-tab-indicator {
+    height: 4.8rem;
+  }
+
+  .haven-tab-theme,
+  .haven-tab-refresh {
+    width: 4.4rem;
+    height: 4.4rem;
+    margin-left: 0.05rem;
+  }
+
+  .haven-rail {
+    display: none;
+  }
+
+  .haven-window {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    min-height: 40rem;
+    border-radius: 2.6rem;
+    padding: 1.2rem;
+    display: block;
+    transform: none !important;
+    opacity: 1;
+    overflow: visible;
+  }
+
+  .haven-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+    height: auto;
+  }
+
+  .haven-col-left,
+  .haven-bottom-strip,
+  .haven-pill-stack,
+  .haven-col-right {
+    display: contents;
+  }
+
+  .haven-card {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    border-radius: 2.2rem;
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .haven-camera {
+    order: 1;
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    border-radius: 1.8rem;
+  }
+
+  .haven-camera-media-wrap {
+    container-type: normal;
+  }
+
+  .haven-camera-video-box {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .haven-camera.is-expanded .haven-camera-video-box {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .haven-camera.is-expanded {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    aspect-ratio: auto;
+    border-radius: 0;
+    z-index: 75;
+    background: #0d100e;
+  }
+
+  .haven-camera-top {
+    top: 2.2rem;
+    left: 1.0rem;
+    right: 1.0rem;
+  }
+
+  .haven-camera.is-expanded .haven-camera-top {
+    top: max(1.6rem, env(safe-area-inset-top));
+    left: max(1.2rem, env(safe-area-inset-left));
+    right: max(1.2rem, env(safe-area-inset-right));
+  }
+
+  .haven-camera-bottom {
+    bottom: 1.0rem;
+    left: 1.0rem;
+    right: 1.0rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .haven-camera.is-expanded .haven-camera-bottom {
+    bottom: max(1.4rem, env(safe-area-inset-bottom));
+    left: max(1.2rem, env(safe-area-inset-left));
+    right: max(1.2rem, env(safe-area-inset-right));
+  }
+
+  .haven-camera-bottom-actions {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .haven-cam-chip-btn {
+    height: 3.6rem;
+    padding: 0 1.15rem;
+    font-size: 1.2rem;
+  }
+
+  .haven-cam-icon-btn {
+    width: 3.6rem;
+    height: 3.6rem;
+  }
+
+  .haven-roi-banner {
+    top: 6.2rem;
+    left: 1.0rem;
+    right: 1.0rem;
+    border-radius: 1.4rem;
+    font-size: 1.15rem;
+    text-align: center;
+  }
+
+  .haven-lights-card {
+    order: 2;
+    min-height: 16.5rem;
+    padding: 1.4rem;
+  }
+
+  .haven-appliance-card {
+    order: 3;
+    min-height: 16.5rem;
+    padding: 1.4rem;
+  }
+
+  .haven-scene-pill {
+    order: 4;
+    grid-column: 1 / -1;
+    height: 6.8rem;
+    padding: 0 1.2rem;
+  }
+
+  .haven-slider-pill {
+    order: 5;
+    grid-column: 1 / -1;
+    height: 6.2rem;
+  }
+
+  .haven-dial-card {
+    order: 6;
+    grid-column: 1 / -1;
+    min-height: 36rem;
+    padding: 1.8rem;
+  }
+
+  .haven-dial-svg {
+    width: 24rem;
+    height: 24rem;
+  }
+
+  .haven-music-card {
+    order: 7;
+    grid-column: 1 / -1;
+    padding: 1.5rem;
+  }
+
+  .haven-music-art-frame {
+    width: 8.2rem;
+    height: 8.2rem;
+  }
+
+  .haven-music-controls {
+    justify-content: space-between;
+  }
+
+  .haven-open-logs-btn {
+    flex: 1;
+    justify-content: center;
+    height: 4.0rem;
+  }
+
+  .haven-music-btn {
+    width: 4.0rem;
+    height: 4.0rem;
+  }
+
+  .haven-subview {
+    position: relative;
+    inset: auto;
+    grid-column: 1 / -1;
+    padding: 0.4rem;
+    overflow: visible;
+  }
+
+  .haven-subview-title {
+    font-size: 2.0rem;
+  }
+
+  .haven-log-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 1.4rem;
+  }
+
+  .haven-log-row.is-head {
+    display: none;
+  }
+
+  .haven-hw-grid,
+  .haven-mqtt-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .haven-topic-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .haven-topic-name,
+  .haven-hw-pin {
+    word-break: break-word;
+  }
+
+  .haven-lightbox {
+    padding: 1.4rem;
+  }
+
+  .haven-lightbox-panel {
+    border-radius: 2.2rem;
+  }
+
+  .haven-toast {
+    bottom: calc(8.0rem + env(safe-area-inset-bottom));
+    max-width: calc(100vw - 2.4rem);
+  }
+
+  .haven-toast-text {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .haven-hw-grid,
+  .haven-mqtt-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .haven-tab-label-full {
+    display: none;
+  }
+
+  .haven-tab-label-short {
+    display: inline;
+  }
+
+  .haven-tab-btn {
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0 0.4rem;
+    font-size: 1.05rem;
+    height: 4.8rem;
+    line-height: 1.1;
+  }
+
+  .haven-tab-badge {
+    position: absolute;
+    top: 0.35rem;
+    right: 0.55rem;
+    min-width: 1.65rem;
+    height: 1.65rem;
+    padding: 0 0.38rem;
+    font-size: 0.95rem;
+  }
+
+  .haven-tab-theme,
+  .haven-tab-refresh {
+    width: 4.2rem;
+    height: 4.2rem;
+  }
+
+  .haven-tab-icon {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+
+  .haven-camera:not(.is-expanded) .haven-camera-sub {
+    display: none;
+  }
+
+  .haven-camera-title {
+    font-size: 1.6rem;
+  }
+
+  .haven-live-chip,
+  .haven-rec-clock {
+    font-size: 1.05rem;
+    padding: 0.35rem 0.85rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .haven-bento-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

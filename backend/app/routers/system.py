@@ -13,6 +13,10 @@ from app.telegram_notifier import telegram_notifier
 router = APIRouter(prefix="/api/system", tags=["System"])
 
 
+class ThresholdPayload(BaseModel):
+    seconds: float
+
+
 class SimulatedIoTPayload(BaseModel):
     event: str  # DOOR_OPEN | DOOR_CLOSED | PIR_MOTION | PIR_STILL | PANIC
 
@@ -80,7 +84,18 @@ def get_system_status():
         "active_alert_level": alert_lvl,
         "current_risk_score": vision.get("current_risk_score", 0.0),
         "fallback_reason": fb_reason,
+        "loitering_threshold": loitering_engine.loitering_threshold,
     }
+
+
+@router.post("/threshold")
+def set_loitering_threshold(payload: ThresholdPayload):
+    """Updates live loitering dwell-time threshold in seconds (5s - 60s) across engines."""
+    if payload.seconds < 5 or payload.seconds > 60:
+        raise HTTPException(status_code=400, detail="Ngưỡng lảng vảng phải nằm trong khoảng 5 đến 60 giây.")
+    loitering_engine.loitering_threshold = float(payload.seconds)
+    settings.LOITERING_THRESHOLD_SECONDS = float(payload.seconds)
+    return {"status": "success", "loitering_threshold": loitering_engine.loitering_threshold}
 
 
 @router.get("/metrics")
