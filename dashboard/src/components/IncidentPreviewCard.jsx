@@ -1,18 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ShieldCheck, AlertTriangle, ChevronLeft, ChevronRight, History } from 'lucide-react';
-
-function getEventMeta(type) {
-  switch (type) {
-    case 'LOITERING':
-      return { label: 'Lảng vảng trước cửa', isAlert: true };
-    case 'DOOR_BREACH':
-      return { label: 'Cạy mở cửa trái phép', isAlert: true };
-    case 'MANUAL_ALARM':
-      return { label: 'Báo động khẩn cấp', isAlert: true };
-    default:
-      return { label: type || 'Sự cố an ninh', isAlert: true };
-  }
-}
+import { getEventMeta } from '../utils/eventMeta';
 
 export default function IncidentPreviewCard({
   incidents,
@@ -81,7 +69,7 @@ export default function IncidentPreviewCard({
           ) : (
             <div className={`haven-music-art-fallback ${current ? 'is-alert' : ''}`}>
               {current ? <AlertTriangle strokeWidth={2} /> : <ShieldCheck strokeWidth={2} />}
-              <span>{current ? meta.label : 'An toàn'}</span>
+              <span>{current ? meta.titleLabel : 'An toàn'}</span>
             </div>
           )}
         </button>
@@ -108,7 +96,7 @@ export default function IncidentPreviewCard({
 
           <div className="haven-music-info">
             <h3 key={`inc-title-${current?.id || 'none'}-${transitionKey}`} className="haven-music-title haven-roll-in">
-              {current ? meta.label : 'Chưa có xâm nhập'}
+              {current ? meta.titleLabel : 'Chưa có xâm nhập'}
             </h3>
             <p className="haven-music-artist">
               {current

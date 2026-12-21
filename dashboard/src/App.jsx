@@ -463,6 +463,9 @@ export default function App() {
                       streamKey={streamKey}
                       onRefreshStream={() => setStreamKey(Date.now())}
                       alarmActive={alarmActive}
+                      engineMode={status?.engine_mode}
+                      isSimulated={Boolean(status?.is_simulated)}
+                      cameraHealth={status?.camera_health}
                       expanded={cameraExpanded}
                       onToggleExpand={setCameraExpanded}
                       isCalibratingROI={isCalibratingROI}

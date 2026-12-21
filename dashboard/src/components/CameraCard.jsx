@@ -13,6 +13,9 @@ export default function CameraCard({
   streamKey,
   onRefreshStream,
   alarmActive,
+  engineMode,
+  isSimulated,
+  cameraHealth,
   expanded,
   onToggleExpand,
   isCalibratingROI,
@@ -256,6 +259,21 @@ export default function CameraCard({
         </span>
 
         <div className="haven-camera-top-actions">
+          {isSimulated && (
+            <span className="haven-rec-clock" style={{ color: '#fcd34d', borderColor: 'rgba(252, 211, 77, 0.45)' }}>
+              SIM
+            </span>
+          )}
+          {cameraHealth && cameraHealth !== 'CAMERA_NORMAL' && (
+            <span className="haven-rec-clock" style={{ color: '#fda4af', borderColor: 'rgba(251, 113, 133, 0.45)' }}>
+              {cameraHealth}
+            </span>
+          )}
+          {engineMode && (
+            <span className="haven-rec-clock" title="Chế độ suy luận Edge AI hiện hành">
+              {engineMode}
+            </span>
+          )}
           <span className="haven-rec-clock tabular-nums">REC · {clock}</span>
         </div>
       </div>

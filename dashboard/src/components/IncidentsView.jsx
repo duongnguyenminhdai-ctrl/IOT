@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { Trash2, Image as ImageIcon, UserX, AlertOctagon, AlertCircle, CheckCheck } from 'lucide-react';
+import { getEventCategory, getEventMeta } from '../utils/eventMeta';
 
 const FILTERS = [
   { id: 'ALL', label: 'Tất cả' },
   { id: 'LOITERING', label: 'Lảng vảng' },
-  { id: 'DOOR_BREACH', label: 'Mở cửa' },
-  { id: 'MANUAL_ALARM', label: 'Khẩn cấp' },
+  { id: 'DOOR', label: 'Mở cửa' },
+  { id: 'PANIC', label: 'Khẩn cấp' },
 ];
 
 export default function IncidentsView({
@@ -20,35 +21,23 @@ export default function IncidentsView({
   const [filter, setFilter] = useState('ALL');
 
   const filtered = (incidents || []).filter((item) =>
-    filter === 'ALL' ? true : item.event_type === filter
+    filter === 'ALL' ? true : getEventCategory(item.event_type) === filter
   );
 
   const renderBadge = (type) => {
-    switch (type) {
-      case 'LOITERING':
-        return (
-          <span className="haven-event-badge is-loitering">
-            <UserX className="w-3.5 h-3.5" />
-            Lảng vảng
-          </span>
-        );
-      case 'DOOR_BREACH':
-        return (
-          <span className="haven-event-badge is-door">
-            <AlertOctagon className="w-3.5 h-3.5" />
-            Mở cửa
-          </span>
-        );
-      case 'MANUAL_ALARM':
-        return (
-          <span className="haven-event-badge is-manual">
-            <AlertCircle className="w-3.5 h-3.5" />
-            Khẩn cấp
-          </span>
-        );
-      default:
-        return <span className="haven-event-badge is-loitering">{type}</span>;
-    }
+    const meta = getEventMeta(type);
+    const Icon =
+      meta.category === 'DOOR'
+        ? AlertOctagon
+        : meta.category === 'PANIC'
+          ? AlertCircle
+          : UserX;
+    return (
+      <span className={`haven-event-badge ${meta.badgeClass}`}>
+        <Icon className="w-3.5 h-3.5" />
+        {meta.badgeLabel}
+      </span>
+    );
   };
 
   return (

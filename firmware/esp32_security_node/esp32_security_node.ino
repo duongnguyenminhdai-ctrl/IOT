@@ -51,10 +51,12 @@
 Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
 
 // ---------------------- NETWORK CONFIGURATION ----------------
+// TV1: Điền tên & mật khẩu Wi-Fi 2.4GHz chung với Laptop (hoặc Hotspot điện thoại)
 const char* WIFI_SSID     = "YOUR_WIFI_SSID";
 const char* WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
 
-const char* MQTT_SERVER   = "192.168.1.100";  // Laptop Edge IP running Mosquitto
+// Chạy `ipconfig` trên Laptop chạy Mosquitto để cập nhật đúng IPv4 Wi-Fi nếu đổi mạng
+const char* MQTT_SERVER   = "192.168.1.20";   // Laptop Edge IP running Mosquitto
 const int   MQTT_PORT     = 1883;
 const char* MQTT_USER     = "";               // Leave empty if no authentication
 const char* MQTT_PASS     = "";
